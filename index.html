@@ -1,0 +1,2327 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0A2540" />
+  <title>MOHASERI NETWORK (MSN) — National Digital Business Ecosystem Platform</title>
+  <meta name="description" content="MSN National Digital Business Ecosystem Platform — PIM, Supplier Portal, Member Lifecycle, Trust Score, Wallet, Enterprise Marketplace, ERP, National Registry, Executive BI, Cybersecurity, Data Governance & AI Copilot." />
+  <meta id="ogTitleMeta" property="og:title" content="MOHASERI NETWORK (MSN) — Verified Marketplace" />
+  <meta id="ogDescMeta" property="og:description" content="MSN National & International Standards Marketplace (KHR ៛ & USD $ • GS1 Verified)." />
+  <meta id="ogImageMeta" property="og:image" content="https://placehold.co/1200x630/0A2540/F59E0B?text=MOHASERI+NETWORK+(MSN)+MARKETPLACE" />
+  <meta property="og:type" content="product" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Khmer:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            msnBlue: { 950: '#051424', 900: '#0A2540', 800: '#10375E', 700: '#1A4E82', 600: '#2563EB', 50: '#EFF6FF' },
+            msnGold: { 600: '#B45309', 500: '#D97706', 400: '#F59E0B', 50: '#FFFBEB' }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans Khmer"', '"Kantumruy Pro"', 'Inter', '"Noto Sans SC"', '"Noto Sans KR"', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Noto Sans Khmer', 'Kantumruy Pro', 'Inter', 'Noto Sans SC', 'Noto Sans KR', sans-serif; background-color: #F1F5F9; color: #0F172A; }
+    .nav-active { background: linear-gradient(90deg, rgba(217,119,6,0.28) 0%, rgba(37,99,235,0.32) 100%); border-left: 3px solid #F59E0B; color: #FFFFFF; font-weight: 700; }
+    .msn-full-aspect-img { width: 100%; height: 100%; object-fit: contain; object-position: center; }
+    @keyframes pulseDot { 0%,100%{opacity:1} 50%{opacity:.4} }
+    .live-dot { animation: pulseDot 2s infinite; }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-slate-900">
+  <div id="msnApp" class="min-h-screen flex flex-col">
+    <!-- Top Enterprise Standards & Multi-Tenant Bar -->
+    <div class="bg-msnBlue-950 text-slate-100 text-[11px] py-1.5 px-4 sm:px-6 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 z-50">
+      <div class="flex items-center gap-2 overflow-x-auto whitespace-nowrap">
+        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-700 font-bold">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 live-dot"></span>
+          <span>SOC 2 • ISO 9001 / 27001 / 27701 / 42001 • GS1 • OPENAPI 3.1 • WCAG 2.1</span>
+        </span>
+        <span class="text-slate-300 font-mono hidden xl:inline">MSN NATIONAL DIGITAL BUSINESS ECOSYSTEM PLATFORM (15 ENTERPRISE PILLARS)</span>
+      </div>
+      <div class="flex items-center gap-2 font-mono">
+        <span class="text-amber-400 font-bold">REGION:</span>
+        <select id="tenantSelect" onchange="state.tenant=this.value;logAudit('TENANT_SWITCH',this.value);renderView()" class="bg-msnBlue-900 text-amber-300 border border-amber-500/40 rounded px-1.5 py-0.5 text-[11px] font-bold">
+          <option value="KH">🇰🇭 Cambodia (National)</option>
+          <option value="KR">🇰🇷 South Korea</option>
+          <option value="CN">🇨🇳 China</option>
+          <option value="ASEAN">🌏 ASEAN Hub</option>
+          <option value="GLOBAL">🌐 Global</option>
+        </select>
+        <span id="liveClock" class="hidden sm:inline text-slate-300"></span>
+      </div>
+    </div>
+
+    <div class="flex-1 flex relative">
+      <div id="sidebarBackdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/60 z-30 hidden lg:hidden"></div>
+
+      <!-- Redesigned Main Navigation Sidebar (Priority UI/UX Structure) -->
+      <aside id="sidebar" class="fixed lg:sticky top-0 left-0 h-screen w-72 bg-msnBlue-900 text-slate-200 flex flex-col z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 border-r border-slate-800">
+        <div class="p-4 border-b border-slate-800 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 p-0.5 flex-shrink-0">
+              <div class="w-full h-full bg-msnBlue-950 rounded-[10px] flex items-center justify-center font-mono font-extrabold text-amber-400 text-xs">MSN</div>
+            </div>
+            <div>
+              <div class="text-white font-extrabold text-sm leading-tight">MOHASERI NETWORK</div>
+              <div class="text-amber-400 font-semibold text-xs">មហាសិរីណេតវើក • ECOSYSTEM</div>
+            </div>
+          </div>
+          <button onclick="toggleSidebar()" class="lg:hidden text-slate-300 hover:text-white p-1">✕</button>
+        </div>
+
+        <!-- Member Identity & Trust Summary -->
+        <div class="px-4 py-3 bg-msnBlue-950 border-b border-slate-800 text-xs">
+          <div class="flex items-center justify-between text-[10px] font-mono mb-1">
+            <span class="text-emerald-300 font-bold">e-KYC L5 • MFA</span>
+            <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">DIAMOND • GRADE A+</span>
+          </div>
+          <div class="font-bold text-white truncate">សុខ ចាន់រិទ្ធ (Sok Chanrith)</div>
+          <div class="text-[11px] font-mono text-amber-400">MSN-KH-00000001 • Trust: 96.5/100</div>
+          <div class="mt-2 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] font-mono">
+            <span class="text-sky-300">Pts: <strong id="sbPoints">48,500</strong></span>
+            <span class="text-emerald-300">Coins: <strong id="sbCoins">12,500</strong></span>
+          </div>
+        </div>
+
+        <!-- 9 Core Main Navigation Pillars + Mobile Super App -->
+        <nav class="flex-1 overflow-y-auto py-3 px-2.5 space-y-1 text-xs sm:text-[13px]">
+          <button onclick="switchModule('dashboard')" id="nav-dashboard" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-left hover:bg-slate-800 hover:text-white transition nav-active">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 text-amber-400 flex-shrink-0"></i>
+            <span data-i18n="navDashboard">1. Dashboard (Command Center)</span>
+          </button>
+          <button onclick="switchModule('members')" id="nav-members" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-left hover:bg-slate-800 hover:text-white transition">
+            <i data-lucide="users" class="w-4 h-4 text-sky-400 flex-shrink-0"></i>
+            <span data-i18n="navMembers">2. Members & Trust Score</span>
+          </button>
+          <button onclick="switchModule('businesses')" id="nav-businesses" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-left hover:bg-slate-800 hover:text-white transition">
+            <i data-lucide="building-2" class="w-4 h-4 text-indigo-400 flex-shrink-0"></i>
+            <span data-i18n="navBusinesses">3. Businesses & Supplier Portal</span>
+          </button>
+          <button onclick="switchModule('marketplace')" id="nav-marketplace" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-left hover:bg-slate-800 hover:text-white transition">
+            <i data-lucide="shopping-bag" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+            <span data-i18n="navMarketplace">4. Marketplace & PIM Center</span>
+            <span id="navCartBadge" class="ml-auto bg-amber-500 text-slate-950 text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+          </button>
+          <button onclick="switchModule('wallet')" id="nav-wallet" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-left hover:bg-slate-800 hover:text-white transition">
+            <i data-lucide="wallet" class="w-4 h-4 text-amber-300 flex-shrink-0"></i>
+            <span data-i18n="navWallet">5. Wallet & Digital Value</span>
+          </button>
+          <button onclick="switchModule('erp')" id="nav-erp" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-left hover:bg-slate-800 hover:text-white transition">
+            <i data-lucide="briefcase" class="w-4 h-4 text-teal-400 flex-shrink-0"></i>
+            <span data-i18n="navErp">6. Enterprise ERP System</span>
+          </button>
+          <button onclick="switchModule('analytics')" id="nav-analytics" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-left hover:bg-slate-800 hover:text-white transition">
+            <i data-lucide="bar-chart-3" class="w-4 h-4 text-cyan-400 flex-shrink-0"></i>
+            <span data-i18n="navAnalytics">7. National Analytics & Map</span>
+          </button>
+          <button onclick="switchModule('ai')" id="nav-ai" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-left hover:bg-slate-800 hover:text-white transition">
+            <i data-lucide="sparkles" class="w-4 h-4 text-purple-400 flex-shrink-0"></i>
+            <span data-i18n="navAi">8. AI Copilot Assistant</span>
+          </button>
+          <button onclick="switchModule('governance')" id="nav-governance" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-left hover:bg-slate-800 hover:text-white transition">
+            <i data-lucide="shield-check" class="w-4 h-4 text-rose-400 flex-shrink-0"></i>
+            <span data-i18n="navGovernance">9. Cybersecurity, Data & ISO</span>
+          </button>
+          <button onclick="switchModule('superapp')" id="nav-superapp" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-left hover:bg-slate-800 hover:text-white transition">
+            <i data-lucide="smartphone" class="w-4 h-4 text-amber-400 flex-shrink-0"></i>
+            <span data-i18n="navSuperApp">10. Mobile Super App (3 Apps)</span>
+          </button>
+        </nav>
+
+        <div class="p-3 border-t border-slate-800 bg-msnBlue-950">
+          <button onclick="switchModule('marketplace');state.marketSubTab='pim_add';renderView()" class="w-full py-2 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs shadow transition">
+            + PIM Add Product & Variants
+          </button>
+        </div>
+      </aside>
+
+      <!-- Workspace -->
+      <div class="flex-1 flex flex-col min-w-0">
+        <!-- Redesigned Global Header: Logo • Search • Notifications • Language • Profile -->
+        <header class="sticky top-0 z-20 bg-white border-b border-slate-300 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 shadow-xs">
+          <div class="flex items-center gap-3">
+            <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg border border-slate-300 text-slate-800">☰</button>
+            <div>
+              <h1 id="headerTitle" class="text-base sm:text-lg font-extrabold text-msnBlue-900">MSN National Digital Business Ecosystem Platform</h1>
+              <p class="text-[11px] text-slate-600 hidden md:block">PIM • Supplier Portal • Member Lifecycle • 6-Factor Trust Score • Separated Wallet • ERP • National Registry • Cybersecurity • AI Copilot</p>
+            </div>
+          </div>
+
+          <!-- Global Omni-Search -->
+          <div class="flex-1 max-w-md min-w-[200px]">
+            <div class="relative">
+              <input type="text" oninput="handleGlobalSearch(this.value)" placeholder="ស្វែងរកផលិតផល SKU Barcode សមាជិក ឬអាជីវកម្ម (4 ភាសា)..." class="w-full pl-3 pr-9 py-1.5 text-xs border border-slate-300 rounded-xl bg-slate-50 focus:bg-white focus:outline-none focus:border-msnBlue-700" />
+              <span class="absolute right-2.5 top-1.5 text-slate-400 text-xs">🔍</span>
+            </div>
+          </div>
+
+          <!-- Notifications, FX, Language & Profile -->
+          <div class="flex items-center gap-2 text-xs">
+            <div class="hidden sm:flex items-center gap-1 bg-amber-50 border border-amber-300 rounded-xl px-2 py-1 font-mono font-bold text-msnBlue-900">
+              <span>$1 =</span>
+              <input type="number" value="4100" min="1000" step="10" onchange="state.fxRate=parseFloat(this.value)||4100;renderView()" class="w-14 bg-white border border-amber-400 rounded px-1 text-center" />
+              <span>៛</span>
+            </div>
+
+            <button onclick="toggleNotifDrawer()" class="relative p-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50" title="Notifications">
+              <i data-lucide="bell" class="w-4 h-4 text-msnBlue-900"></i>
+              <span id="notifCountBadge" class="absolute -top-1 -right-1 bg-rose-600 text-white text-[9px] font-bold px-1.5 rounded-full">3</span>
+            </button>
+
+            <select id="langSelect" onchange="changeLanguage(this.value)" class="bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 font-bold text-slate-900">
+              <option value="km">🇰🇭 ខ្មែរ (KM)</option>
+              <option value="en">🇺🇸 English (EN)</option>
+              <option value="ko">🇰🇷 한국어 (KO)</option>
+              <option value="zh">🇨🇳 中文 (ZH)</option>
+            </select>
+
+            <button onclick="switchModule('members')" class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-msnBlue-900 text-white font-bold">
+              <span class="w-5 h-5 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center text-[10px] font-extrabold">SC</span>
+              <span class="hidden md:inline">Profile</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Notification Dropdown Banner -->
+        <div id="notifDrawer" class="hidden bg-amber-50 border-b border-amber-300 px-4 sm:px-6 py-3 text-xs">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-extrabold text-amber-950">មជ្ឈមណ្ឌលជូនដំណឹងសហគ្រាស (Enterprise Notifications & Security Alerts)</span>
+            <button onclick="toggleNotifDrawer()" class="text-slate-700 font-bold">✕ បិទ</button>
+          </div>
+          <div id="notifList" class="grid grid-cols-1 md:grid-cols-3 gap-2"></div>
+        </div>
+
+        <!-- Shared Product Showcase Banner (បង្ហាញពេលសមាជិកបើក Link ពី Telegram / WhatsApp / Messenger) -->
+        <div id="sharedProductBanner" class="hidden bg-emerald-950 text-white border-b-2 border-amber-400 px-4 sm:px-6 py-4 text-xs"></div>
+
+        <!-- Main Module Container -->
+        <main id="moduleContainer" class="flex-1 p-4 sm:p-6 max-w-[1620px] w-full mx-auto space-y-6"></main>
+
+        <footer class="bg-white border-t border-slate-300 px-4 sm:px-6 py-3.5 text-xs text-slate-700 flex flex-col sm:flex-row items-center justify-between gap-2">
+          <div><strong class="text-msnBlue-900">MOHASERI NETWORK (MSN)</strong> — National Digital Business Ecosystem Platform (15 Enterprise Architecture Pillars).</div>
+          <div class="font-mono text-[11px] text-slate-600">ISO 9001 • ISO 27001 • ISO 27701 • ISO 42001 • GS1 • OpenAPI 3.1 • WCAG 2.1 • SOC 2</div>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin / PIM Product & Variant Edit Modal -->
+  <div id="pimEditModal" class="fixed inset-0 bg-slate-900/75 z-50 hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-4xl w-full shadow-2xl border-2 border-amber-500 overflow-hidden my-6 text-xs">
+      <div class="bg-msnBlue-900 text-white px-5 py-4 flex items-center justify-between">
+        <h3 id="pimModalTitle" class="text-base font-extrabold">PIM Product & Variant Governance Editor</h3>
+        <button onclick="closePimModal()" class="text-slate-300 hover:text-white font-bold">✕</button>
+      </div>
+      <div id="pimModalBody" class="p-5 max-h-[80vh] overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- Direct Share Modal (Telegram, WhatsApp, Messenger + All Product Photos + 10-Point Diagnostic) -->
+  <div id="directShareModal" class="fixed inset-0 bg-slate-900/80 z-50 hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-3xl w-full shadow-2xl border-2 border-amber-500 overflow-hidden my-6 text-xs">
+      <div class="bg-msnBlue-900 text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <div class="text-[10px] font-mono text-amber-400 font-bold">TELEGRAM • WHATSAPP • MESSENGER • ALL ATTACHED PRODUCT PHOTOS</div>
+          <h3 id="shareModalTitle" class="text-base font-extrabold">ផ្ញើព័ត៌មាន និងគ្រប់រូបភាពមុខទំនិញទៅសមាជិក</h3>
+        </div>
+        <button onclick="closeDirectShareModal()" class="text-slate-300 hover:text-white font-bold">✕</button>
+      </div>
+      <div id="directShareModalBody" class="p-5 max-h-[82vh] overflow-y-auto space-y-4"></div>
+    </div>
+  </div>
+
+  <div id="toastArea" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+  <script>
+    // =========================================================================
+    // 1. MULTI-LANGUAGE DICTIONARY (PRIORITY 13: KM, EN, KO, ZH)
+    // =========================================================================
+    const I18N = {
+      km: {
+        navDashboard: '1. Dashboard (មជ្ឈមណ្ឌលបញ្ជា)',
+        navMembers: '2. Members & Trust Score',
+        navBusinesses: '3. Businesses & Supplier Portal',
+        navMarketplace: '4. Marketplace & PIM Center',
+        navWallet: '5. Wallet & Digital Value',
+        navErp: '6. Enterprise ERP System',
+        navAnalytics: '7. National Analytics & Map',
+        navAi: '8. AI Copilot Assistant',
+        navGovernance: '9. Cybersecurity, Data & ISO',
+        navSuperApp: '10. Mobile Super App (3 Apps)'
+      },
+      en: {
+        navDashboard: '1. Dashboard (Command Center)',
+        navMembers: '2. Members & Trust Score',
+        navBusinesses: '3. Businesses & Supplier Portal',
+        navMarketplace: '4. Marketplace & PIM Center',
+        navWallet: '5. Wallet & Digital Value',
+        navErp: '6. Enterprise ERP System',
+        navAnalytics: '7. National Analytics & Map',
+        navAi: '8. AI Copilot Assistant',
+        navGovernance: '9. Cybersecurity, Data & ISO',
+        navSuperApp: '10. Mobile Super App (3 Apps)'
+      },
+      ko: {
+        navDashboard: '1. 대시보드 (국가 지휘센터)',
+        navMembers: '2. 회원 관리 및 신뢰 점수',
+        navBusinesses: '3. 기업 및 공급업체 포털',
+        navMarketplace: '4. 마켓플레이스 및 PIM 센터',
+        navWallet: '5. 지갑 및 디지털 가치 원장',
+        navErp: '6. 전사적 자원관리 (ERP)',
+        navAnalytics: '7. 국가 비즈니스 분석 및 지도',
+        navAi: '8. MSN AI 코파일럿 어시스턴트',
+        navGovernance: '9. 사이버 보안, 데이터 및 ISO',
+        navSuperApp: '10. 모바일 슈퍼앱 (3종 앱)'
+      },
+      zh: {
+        navDashboard: '1. 仪表板 (国家指挥中心)',
+        navMembers: '2. 会员生命周期与信任评分',
+        navBusinesses: '3. 企业与供应商门户',
+        navMarketplace: '4. 市场与 PIM 产品中心',
+        navWallet: '5. 数字钱包与价值账本',
+        navErp: '6. 企业级 ERP 管理系统',
+        navAnalytics: '7. 国家商业分析与地理数据库',
+        navAi: '8. MSN AI 智能副驾驶',
+        navGovernance: '9. 网络安全、数据治理与 ISO',
+        navSuperApp: '10. 移动超级应用 (三端预览)'
+      }
+    };
+
+    // =========================================================================
+    // 2. ENTERPRISE REFERENCE DATA (25 PROVINCES, HIERARCHY, PRODUCTS + VARIANTS)
+    // =========================================================================
+    const PROVINCES_DATA = [
+      { code: 'PNP', kh: 'ភ្នំពេញ', en: 'Phnom Penh', districts: ['សែនសុខ (Sen Sok)', 'ទួលគោក (Toul Kork)', 'ចំការមន (Chamkarmon)', 'ដូនពេញ (Daun Penh)'], members: 48200, businesses: 9450, suppliers: 1840, volumeUsd: 4250000 },
+      { code: 'SRP', kh: 'សៀមរាប', en: 'Siem Reap', districts: ['សៀមរាប (Siem Reap)', 'ពួក (Puok)', 'ប្រាសាទបាគង (Prasat Bakong)'], members: 18400, businesses: 3120, suppliers: 620, volumeUsd: 1480000 },
+      { code: 'BTB', kh: 'បាត់ដំបង', en: 'Battambang', districts: ['បាត់ដំបង (Battambang)', 'សង្កែ (Sangkae)', 'មោងឫស្សី (Moung Ruessei)'], members: 16900, businesses: 2890, suppliers: 710, volumeUsd: 1390000 },
+      { code: 'KDL', kh: 'កណ្តាល', en: 'Kandal', districts: ['តាខ្មៅ (Ta Khmau)', 'អង្គស្នួល (Angk Snuol)', 'កៀនស្វាយ (Kien Svay)'], members: 15800, businesses: 2740, suppliers: 590, volumeUsd: 1210000 },
+      { code: 'SHV', kh: 'ព្រះសីហនុ', en: 'Preah Sihanouk', districts: ['ព្រះសីហនុ (Sihanoukville)', 'ព្រៃនប់ (Prey Nob)'], members: 14200, businesses: 2610, suppliers: 540, volumeUsd: 1620000 },
+      { code: 'KPT', kh: 'កំពត', en: 'Kampot', districts: ['កំពត (Kampot)', 'ទឹកឈូ (Tuek Chhou)', 'កំពង់ត្រាច (Kampong Trach)'], members: 10200, businesses: 1720, suppliers: 430, volumeUsd: 890000 }
+    ];
+
+    function makeProductSvg(title, c1 = '#0A2540', c2 = '#1A4E82', badge = 'MSN PIM') {
+      const safeT = String(title || 'MSN').replace(/[<>&'"]/g, '').slice(0, 34);
+      const safeB = String(badge || 'MSN').replace(/[<>&'"]/g, '').slice(0, 26);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="340" viewBox="0 0 640 340">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
+        <rect width="640" height="340" fill="url(#g)"/>
+        <rect x="32" y="30" width="230" height="28" rx="8" fill="#F59E0B"/>
+        <text x="147" y="49" font-family="sans-serif" font-size="12" font-weight="bold" fill="#051424" text-anchor="middle">${safeB}</text>
+        <text x="32" y="175" font-family="sans-serif" font-size="24" font-weight="bold" fill="#FFFFFF">${safeT}</text>
+        <text x="32" y="212" font-family="monospace" font-size="13" fill="#E2E8F0">MOHASERI NETWORK • PIM • GS1 • VARIANT VERIFIED</text>
+      </svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    const state = {
+      lang: 'km',
+      tenant: 'KH',
+      fxRate: 4100,
+      activeModule: 'dashboard',
+      globalSearch: '',
+      marketSubTab: 'shop',
+      businessSubTab: 'supplier_portal',
+      erpSubTab: 'finance',
+      govSubTab: 'cyber',
+      superAppRole: 'member',
+      geoCountry: 'Cambodia (KH)',
+      geoProvince: 'ភ្នំពេញ',
+      geoDistrict: 'សែនសុខ (Sen Sok)',
+      geoCommune: 'ទឹកថ្លា (Tuek Thla)',
+      geoVillage: 'ភូមិផ្សារទឹកថ្លា (Phsar Tuek Thla)',
+      products: [
+        {
+          id: 'PIM-001',
+          sku: 'MSN-FOOD-000001',
+          barcode: '8847001001012',
+          nameKh: 'អង្ករផ្ការំដួលសរីរាង្គ MSN Premium',
+          nameEn: 'MSN Premium Organic Jasmine Rice',
+          brand: 'Angkor Heritage',
+          manufacturer: 'Battambang Organic Rice Mill Co., Ltd',
+          origin: 'ខេត្តបាត់ដំបង (Cambodia)',
+          category: 'Food & Agriculture',
+          subcategory: 'Organic Rice',
+          shortDesc: 'អង្ករផ្ការំដួលសរីរាង្គស្តង់ដារនាំចេញ មានច្រើនទំហំ 5kg, 10kg, 25kg។',
+          fullDesc: 'ដាំដុះតាមស្តង់ដារកសិកម្មសរីរាង្គនៅខេត្តបាត់ដំបង ត្រួតពិនិត្យគុណភាព GS1 និង ISO 22000 ។',
+          features: '100% Organic • Aroma Grade A • GS1 Traceable',
+          specs: 'Moisture < 14%, Broken < 5%, Vacuum/Woven Bag',
+          usage: 'លាងទឹក ១-២ ដង រួចដាក់ទឹកសមាមាត្រ ១ : ១.២',
+          certifications: ['GS1 Verified', 'ISO 22000', 'Cambodia Organic'],
+          approvalStatus: 'Approved',
+          costPrice: 9.00, wholesalePrice: 10.50, distributorPrice: 11.20, retailPrice: 12.00, promoPrice: 11.50,
+          currentStock: 550, minStock: 100, reorderLevel: 150, warehouse: 'WH-PNP-01',
+          weight: '5kg / 10kg / 25kg', dimensions: '60×38×14 cm', shippingClass: 'Standard / Bulk',
+          rating: 4.9, reviewsCount: 312, views: 8420,
+          selectedVariantId: 'V-RICE-5',
+          variants: [
+            { id: 'V-RICE-5', sku: 'SKU-RICE-5KG', label: 'Small • 5kg', size: 'Small', color: 'Gold', weight: '5kg', price: 12.00, stock: 250, barcode: '8847001001012', img: makeProductSvg('MSN Rice • Small 5kg ($12)', '#065f46', '#047857', 'SMALL 5KG • $12.00') },
+            { id: 'V-RICE-10', sku: 'SKU-RICE-10KG', label: 'Medium • 10kg', size: 'Medium', color: 'Amber', weight: '10kg', price: 22.00, stock: 180, barcode: '8847001001029', img: makeProductSvg('MSN Rice • Medium 10kg ($22)', '#047857', '#0f766e', 'MEDIUM 10KG • $22.00') },
+            { id: 'V-RICE-25', sku: 'SKU-RICE-25KG', label: 'Large • 25kg', size: 'Large', color: 'Royal', weight: '25kg', price: 48.00, stock: 120, barcode: '8847001001036', img: makeProductSvg('MSN Rice • Large 25kg ($48)', '#064e3b', '#022c22', 'LARGE 25KG • $48.00') }
+          ],
+          reviews: [
+            { user: 'កែវ ម៉ាលីស (Platinum)', stars: 5, comment: 'អង្ករក្រអូបឆ្ងាញ់ ការវេចខ្ចប់ស្តង់ដារខ្ពស់ និងដឹកជញ្ជូនរហ័ស!' }
+          ]
+        },
+        {
+          id: 'PIM-002',
+          sku: 'MSN-APRL-000001',
+          barcode: '8847001003107',
+          nameKh: 'អាវយឺតសហគ្រិន MSN Executive T-Shirt',
+          nameEn: 'MSN Executive Cotton T-Shirt',
+          brand: 'MohaSeri Apparel',
+          manufacturer: 'Phnom Penh Smart Garment Co., Ltd',
+          origin: 'រាជធានីភ្នំពេញ (Cambodia)',
+          category: 'Apparel & Lifestyle',
+          subcategory: 'Corporate Wear',
+          shortDesc: 'អាវយឺតសាច់ក្រណាត់កប្បាស ១០០% មានពណ៌ខ្មៅ និងស ទំហំ M និង XL។',
+          fullDesc: 'ផលិតដោយរោងចក្រស្តង់ដារអន្តរជាតិនៅភ្នំពេញ គាំទ្រ Variant ពណ៌ និងទំហំគ្រប់ប្រភេទ។',
+          features: '100% Combed Cotton • Breathable • Anti-Shrink',
+          specs: '220 GSM Cotton, Double-stitched collar',
+          usage: 'បោកគក់ក្នុងទឹកត្រជាក់ ហាលក្នុងម្លប់',
+          certifications: ['GS1 Verified', 'ISO 9001', 'Made in Cambodia'],
+          approvalStatus: 'Approved',
+          costPrice: 5.00, wholesalePrice: 6.50, distributorPrice: 7.20, retailPrice: 8.00, promoPrice: 8.00,
+          currentStock: 480, minStock: 80, reorderLevel: 120, warehouse: 'WH-PNP-02',
+          weight: '220g', dimensions: '30×22×4 cm', shippingClass: 'Express Parcel',
+          rating: 4.8, reviewsCount: 194, views: 5310,
+          selectedVariantId: 'V-TSH-1',
+          variants: [
+            { id: 'V-TSH-1', sku: 'SKU-TSH-BLK-M', label: 'V1 • ខ្មៅ M', size: 'M', color: 'ខ្មៅ (Black)', weight: '210g', price: 8.00, stock: 150, barcode: '8847001003107', img: makeProductSvg('T-Shirt • Black M ($8)', '#0f172a', '#1e293b', 'V1 • BLACK • M • $8') },
+            { id: 'V-TSH-2', sku: 'SKU-TSH-BLK-XL', label: 'V2 • ខ្មៅ XL', size: 'XL', color: 'ខ្មៅ (Black)', weight: '245g', price: 10.00, stock: 110, barcode: '8847001003114', img: makeProductSvg('T-Shirt • Black XL ($10)', '#1e293b', '#334155', 'V2 • BLACK • XL • $10') },
+            { id: 'V-TSH-3', sku: 'SKU-TSH-WHT-M', label: 'V3 • ស M', size: 'M', color: 'ស (White)', weight: '210g', price: 8.00, stock: 120, barcode: '8847001003121', img: makeProductSvg('T-Shirt • White M ($8)', '#334155', '#64748b', 'V3 • WHITE • M • $8') },
+            { id: 'V-TSH-4', sku: 'SKU-TSH-WHT-XL', label: 'V4 • ស XL', size: 'XL', color: 'ស (White)', weight: '245g', price: 10.00, stock: 100, barcode: '8847001003138', img: makeProductSvg('T-Shirt • White XL ($10)', '#475569', '#94a3b8', 'V4 • WHITE • XL • $10') }
+          ],
+          reviews: [
+            { user: 'ហេង វណ្ណៈ (Gold)', stars: 5, comment: 'សាច់ក្រណាត់ត្រជាក់ស្រួលពាក់ ទំហំត្រូវស្តង់ដារ!' }
+          ]
+        },
+        {
+          id: 'PIM-003',
+          sku: 'MSN-BEV-000001',
+          barcode: '8847001002118',
+          nameKh: 'ភេសជ្ជៈសុខភាព MSN Sparkling (250ml–1500ml)',
+          nameEn: 'MSN Botanical Sparkling Beverage',
+          brand: 'MohaSeri Beverage',
+          manufacturer: 'Kandal Bottling & Food Tech Co., Ltd',
+          origin: 'ខេត្តកណ្តាល (Cambodia)',
+          category: 'Food & Beverage',
+          subcategory: 'Sparkling Drinks',
+          shortDesc: 'ភេសជ្ជៈផលិតពីផ្លែឈើធម្មជាតិ មានចំណុះ 250ml, 330ml, 500ml, 1500ml។',
+          fullDesc: 'ច្រកដប និងកំប៉ុងដោយម៉ាស៊ីនស្វ័យប្រវត្តិ ISO 22000 & HACCP ។',
+          features: 'Zero Artificial Color • Natural Fruit Extract • Cold Chain Ready',
+          specs: 'Aluminum Can & Recyclable PET Bottle',
+          usage: 'រក្សាទុកក្នុងទូរទឹកកក ៤°C ដើម្បីរសជាតិកាន់តែឆ្ងាញ់',
+          certifications: ['GS1 Verified', 'HACCP', 'ISO 22000'],
+          approvalStatus: 'Approved',
+          costPrice: 0.30, wholesalePrice: 0.40, distributorPrice: 0.45, retailPrice: 0.50, promoPrice: 0.50,
+          currentStock: 2400, minStock: 300, reorderLevel: 500, warehouse: 'WH-KDL-01',
+          weight: '330ml', dimensions: '14×7×7 cm', shippingClass: 'Beverage Crate',
+          rating: 4.9, reviewsCount: 428, views: 11200,
+          selectedVariantId: 'V-DRK-330',
+          variants: [
+            { id: 'V-DRK-250', sku: 'SKU-DRK-250ML', label: '250ml', size: '250ml', color: 'Crimson', weight: '250ml', price: 0.50, stock: 800, barcode: '8847001002101', img: makeProductSvg('Beverage • 250ml ($0.50)', '#991b1b', '#dc2626', '250ML • $0.50') },
+            { id: 'V-DRK-330', sku: 'SKU-DRK-330ML', label: '330ml', size: '330ml', color: 'Crimson', weight: '330ml', price: 0.80, stock: 700, barcode: '8847001002118', img: makeProductSvg('Beverage • 330ml ($0.80)', '#7f1d1d', '#b91c1c', '330ML • $0.80') },
+            { id: 'V-DRK-500', sku: 'SKU-DRK-500ML', label: '500ml', size: '500ml', color: 'Ruby', weight: '500ml', price: 1.20, stock: 500, barcode: '8847001002125', img: makeProductSvg('Beverage • 500ml ($1.20)', '#450a0a', '#991b1b', '500ML • $1.20') },
+            { id: 'V-DRK-1500', sku: 'SKU-DRK-1500ML', label: '1500ml', size: '1500ml', color: 'Family', weight: '1500ml', price: 2.50, stock: 400, barcode: '8847001002132', img: makeProductSvg('Beverage • 1500ml ($2.50)', '#1e293b', '#991b1b', '1500ML • $2.50') }
+          ],
+          reviews: [
+            { user: 'លី សុភា (Gold)', stars: 5, comment: 'ស្រស់ស្រាយ មានច្រើនទំហំងាយស្រួលទិញសម្រាប់គ្រួសារ!' }
+          ]
+        }
+      ],
+      wishlist: ['PIM-001'],
+      compareList: ['PIM-001', 'PIM-002'],
+      cart: [],
+      orders: [
+        { orderId: 'ORD-2027-9001', date: '2026-12-11', item: 'អង្ករផ្ការំដួល MSN Premium [Medium • 10kg]', totalUsd: 22.00, status: 'In Transit (GPS Tracked)', trackingCode: 'TRK-KH-88421' },
+        { orderId: 'ORD-2027-9002', date: '2026-12-10', item: 'អាវយឺត MSN Executive T-Shirt [V1 • ខ្មៅ M]', totalUsd: 8.00, status: 'Delivered (POD Signed)', trackingCode: 'TRK-KH-88109' }
+      ],
+      businesses: [
+        { id: 'BUS-001', type: 'Manufacturer', name: 'Battambang Organic Rice Mill Co., Ltd', regNo: 'K001-90270011', province: 'បាត់ដំបង', verified: true, trustScore: 97.2, complianceDocs: 'MOC • Patent Tax • ISO 22000 • GS1' },
+        { id: 'BUS-002', type: 'Supplier', name: 'Phnom Penh Smart Garment Co., Ltd', regNo: 'K002-90270045', province: 'ភ្នំពេញ', verified: true, trustScore: 95.8, complianceDocs: 'MOC • Tax • ISO 9001' },
+        { id: 'BUS-003', type: 'Distributor', name: 'Kandal Bottling & Food Tech Co., Ltd', regNo: 'K003-90270089', province: 'កណ្តាល', verified: true, trustScore: 96.4, complianceDocs: 'MOC • HACCP • FDA KH' },
+        { id: 'BUS-004', type: 'Retailer', name: 'Siem Reap Heritage Mart', regNo: 'K004-90270112', province: 'សៀមរាប', verified: true, trustScore: 93.5, complianceDocs: 'MOC • Patent Tax' },
+        { id: 'BUS-005', type: 'Service Provider', name: 'Sihanoukville Cold-Chain Logistics', regNo: 'K005-90270155', province: 'ព្រះសីហនុ', verified: true, trustScore: 94.9, complianceDocs: 'Transport License • ISO 28000' }
+      ],
+      members: [
+        {
+          id: 'MSN-KH-00000001', nameKh: 'សុខ ចាន់រិទ្ធ', nameEn: 'Sok Chanrith', tier: 'Diamond', kycStatus: 'Verified (Level 5)',
+          referralParent: 'ROOT-FOUNDER', referralsCount: 42, trainingDone: 12, certsCount: 6,
+          achievements: ['National Pioneer', 'Top Verified Supplier', '100% On-Time Settlement'],
+          trustFactors: { identity: 25, compliance: 15, transaction: 19.5, rating: 19.5, financial: 9.5, activity: 8.0 },
+          trustTrend: '+2.4% (30d)',
+          trustHistory: ['2026-10: 92.1 (Grade A)', '2026-11: 94.1 (Grade A+)', '2026-12: 96.5 (Grade A+)'],
+          trustReasons: 'Full Biometric e-KYC (25/25), Clean MOC/Tax Compliance (15/15), 148 Completed Orders (19.5/20).'
+        },
+        {
+          id: 'MSN-KH-00000002', nameKh: 'កែវ ម៉ាលីស', nameEn: 'Keo Malis', tier: 'Platinum', kycStatus: 'Verified (Level 5)',
+          referralParent: 'MSN-KH-00000001', referralsCount: 28, trainingDone: 9, certsCount: 4,
+          achievements: ['Export Champion', 'Verified Trainer'],
+          trustFactors: { identity: 25, compliance: 14, transaction: 18.5, rating: 19.0, financial: 9.0, activity: 8.5 },
+          trustTrend: '+1.8% (30d)',
+          trustHistory: ['2026-10: 90.0 (Grade A)', '2026-11: 92.2 (Grade A)', '2026-12: 94.0 (Grade A+)'],
+          trustReasons: 'Verified National ID & Business License, 4.9★ Customer Rating.'
+        },
+        {
+          id: 'MSN-KH-00000003', nameKh: 'ហេង វណ្ណៈ', nameEn: 'Heng Vannak', tier: 'Gold', kycStatus: 'Verified (Level 4)',
+          referralParent: 'MSN-KH-00000001', referralsCount: 14, trainingDone: 6, certsCount: 3,
+          achievements: ['Active Merchant'],
+          trustFactors: { identity: 22, compliance: 13, transaction: 17.0, rating: 18.0, financial: 8.5, activity: 7.5 },
+          trustTrend: '+1.2% (30d)',
+          trustHistory: ['2026-11: 84.8 (Grade B+)', '2026-12: 86.0 (Grade A)'],
+          trustReasons: 'ID Verified, consistent marketplace activity and zero disputes.'
+        },
+        {
+          id: 'MSN-KH-00000004', nameKh: 'លី សុភា', nameEn: 'Ly Sophea', tier: 'Silver', kycStatus: 'Verified (Level 3)',
+          referralParent: 'MSN-KH-00000002', referralsCount: 5, trainingDone: 3, certsCount: 1,
+          achievements: ['Rising Entrepreneur'],
+          trustFactors: { identity: 20, compliance: 11, transaction: 15.0, rating: 17.0, financial: 8.0, activity: 7.0 },
+          trustTrend: '+0.9% (30d)',
+          trustHistory: ['2026-12: 78.0 (Grade B+)'],
+          trustReasons: 'Phone & National ID verified; complete Business Compliance to reach Grade A.'
+        }
+      ],
+      selectedMemberId: 'MSN-KH-00000001',
+      wallet: {
+        walletBalanceUsd: 3420.50,
+        rewardPoints: 48500,
+        msnCoins: 12500.00,
+        savingsBalanceUsd: 5800.00,
+        contributionBalanceUsd: 1500.00,
+        ledger: [
+          { txId: 'TX-9011', time: '2026-12-11 08:30', bucket: 'MSN Coins', desc: 'Auto-Mint from Marketplace Purchase (ORD-2027-9001)', amount: '+33.00 Coins', status: 'Settled' },
+          { txId: 'TX-9010', time: '2026-12-10 16:15', bucket: 'Wallet Balance', desc: 'Merchant Settlement Payout (USD/KHR)', amount: '+$420.00', status: 'Settled' },
+          { txId: 'TX-9009', time: '2026-12-09 11:00', bucket: 'Savings Records', desc: 'Monthly Entrepreneur Reserve Allocation', amount: '+$250.00', status: 'Locked' },
+          { txId: 'TX-9008', time: '2026-12-08 09:45', bucket: 'Contribution Records', desc: 'Provincial SME Community Development Pool', amount: '+$100.00', status: 'Verified' }
+        ]
+      },
+      erp: {
+        gl: [
+          { acc: '1010', name: 'Cash & Digital Escrow (IFRS 9)', debit: 1485000, credit: 0 },
+          { acc: '1200', name: 'Accounts Receivable (AR)', debit: 194000, credit: 0 },
+          { acc: '2010', name: 'Accounts Payable (AP)', debit: 0, credit: 312000 },
+          { acc: '1500', name: 'Fixed Assets & Cold-Chain Fleet (IAS 16)', debit: 890000, credit: 0 },
+          { acc: '4000', name: 'Ecosystem & Marketplace Revenue (IFRS 15)', debit: 0, credit: 2257000 }
+        ],
+        procurement: [
+          { pr: 'PR-2027-101', po: 'PO-2027-088', vendor: 'Battambang Organic Rice Mill', item: '50 Tons Jasmine Rice Stock', amount: 45000, status: 'PO Approved' },
+          { pr: 'PR-2027-102', po: 'PO-2027-089', vendor: 'Phnom Penh Smart Garment', item: '2,000 Units Corporate Apparel', amount: 11000, status: 'Delivered' }
+        ],
+        inventory: [
+          { wh: 'WH-PNP-01 (Phnom Penh Hub)', sku: 'MSN-FOOD-000001', qty: 550, movement: '+120 Inbound', status: 'Reconciled' },
+          { wh: 'WH-KDL-01 (Kandal Cold Hub)', sku: 'MSN-BEV-000001', qty: 2400, movement: '-80 Outbound', status: 'Reconciled' }
+        ],
+        hr: [
+          { empId: 'EMP-001', name: 'សុខ ចាន់រិទ្ធ', role: 'Chief Ecosystem Architect', salaryUsd: 3500, kpi: '98% (Exceeds)', payroll: 'Paid' },
+          { empId: 'EMP-002', name: 'កែវ ម៉ាលីស', role: 'National Operations Director', salaryUsd: 2800, kpi: '96% (Exceeds)', payroll: 'Paid' }
+        ]
+      },
+      notifications: [
+        { id: 'N1', title: 'PIM Product Approved', body: 'អង្ករផ្ការំដួល MSN Premium (3 Variants) បានឆ្លងកាត់ការត្រួតពិនិត្យ GS1 & Content Governance។' },
+        { id: 'N2', title: 'Cybersecurity MFA & Session Guard', body: 'All active sessions verified via Hardware MFA & Zero-Trust Policy (0 Threats).' },
+        { id: 'N3', title: 'Trust Score Updated', body: 'គណនីរបស់អ្នកទទួលបានពិន្ទុ Trust Score 96.5/100 (Grade A+).' }
+      ],
+      auditLogs: [
+        { time: '08:45:10', type: 'SECURITY_LOG', actor: 'SOC-SIEM-ENGINE', detail: 'MFA + Device Fingerprint Verified (Risk Score: 4/100 Low)' },
+        { time: '08:42:05', type: 'DATA_GOV_LOG', actor: 'MDM-STEWARD', detail: 'Master Product & Variant Schema Validated (ISO 27701 / GS1)' },
+        { time: '08:30:00', type: 'TX_LEDGER_LOG', actor: 'WALLET-CORE', detail: 'Separated Reward Points & MSN-Coins Settlement Verified' }
+      ],
+      aiMessages: [
+        { role: 'ai', text: 'សួស្តី! ខ្ញុំជា MSN AI Copilot (ISO/IEC 42001)។ ខ្ញុំអាចជួយស្វែងរកផលិតផល ផ្គូផ្គងអ្នកផ្គត់ផ្គង់ វិភាគទីផ្សារ ២៥ ខេត្ត ពិនិត្យឯកសារ និងសង្ខេបទិន្នន័យ ERP/BI។ តើលោកអ្នកចង់សួរអំពីអ្វី?' }
+      ]
+    };
+
+    // =========================================================================
+    // 3. HELPERS & IMAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY_MSN_PRODUCTS = 'MSN_ECOSYSTEM_PRODUCTS_V4';
+
+    function saveProductsToLocalStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY_MSN_PRODUCTS, JSON.stringify(state.products));
+      } catch (e) {}
+    }
+
+    function loadProductsFromLocalStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_MSN_PRODUCTS);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            state.products = parsed;
+          }
+        }
+      } catch (e) {}
+    }
+
+    function fmtUsd(v) { return '$' + (Number(v) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    function fmtKhr(v) { return Math.round((Number(v) || 0) * state.fxRate).toLocaleString('en-US') + ' ៛'; }
+    function getActiveVariant(p) {
+      if (!p || !Array.isArray(p.variants) || !p.variants.length) return null;
+      return p.variants.find(v => v.id === p.selectedVariantId) || p.variants[0];
+    }
+
+    function getAllAttachedProductImages(p) {
+      if (!p) return [];
+      const set = new Set();
+      if (Array.isArray(p.galleryImages)) {
+        p.galleryImages.forEach(src => { if (src) set.add(src); });
+      }
+      if (Array.isArray(p.variants)) {
+        p.variants.forEach(v => { if (v && v.img) set.add(v.img); });
+      }
+      if (set.size === 0) {
+        set.add(makeProductSvg(p.nameEn || p.nameKh));
+      }
+      return Array.from(set);
+    }
+
+    function compressAndPrepareProductImage(file, maxDim = 1280, quality = 0.88) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const img = new Image();
+          img.onload = function () {
+            let w = img.width || 800;
+            let h = img.height || 600;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = function () { resolve(ev.target.result); };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function previewNewProductImages(fileList) {
+      const files = Array.from(fileList || []).filter(f => f.type && f.type.startsWith('image/'));
+      if (!files.length) return;
+      state.pendingNewProductImages = [];
+      for (const f of files.slice(0, 6)) {
+        const dataUrl = await compressAndPrepareProductImage(f);
+        state.pendingNewProductImages.push(dataUrl);
+      }
+      const box = document.getElementById('newPimImgPreview');
+      if (box) {
+        box.innerHTML = state.pendingNewProductImages.map((src, i) => `
+          <div class="relative h-24 rounded-xl overflow-hidden border-2 ${i === 0 ? 'border-amber-500' : 'border-slate-300'} bg-slate-950">
+            <img src="${src}" alt="Preview ${i + 1}" class="msn-full-aspect-img" />
+            <span class="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-slate-900/90 text-amber-300 font-mono text-[9px] font-bold">${i === 0 ? 'MAIN' : '#' + (i + 1)}</span>
+          </div>
+        `).join('');
+      }
+      notify('បានផ្ទុករូបភាពទំនិញ!', `បានត្រៀមរូបភាពចំនួន ${state.pendingNewProductImages.length} សន្លឹក (100% Full Aspect)។`);
+    }
+
+    async function uploadProductImageDirect(pid, fileList, variantId = null) {
+      const files = Array.from(fileList || []).filter(f => f.type && f.type.startsWith('image/'));
+      if (!files.length) return;
+      const p = state.products.find(x => x.id === pid);
+      if (!p) return;
+      const uploadedUrls = [];
+      for (const f of files.slice(0, 6)) {
+        uploadedUrls.push(await compressAndPrepareProductImage(f));
+      }
+      if (!Array.isArray(p.galleryImages)) p.galleryImages = [];
+      p.galleryImages.unshift(...uploadedUrls);
+      const targetVar = variantId
+        ? (p.variants || []).find(v => v.id === variantId)
+        : getActiveVariant(p);
+      if (targetVar) {
+        targetVar.img = uploadedUrls[0];
+      }
+      saveProductsToLocalStorage();
+      logAudit('PRODUCT_IMAGE_UPLOADED', `${pid} (${uploadedUrls.length} images)`);
+      notify('បញ្ចូលរូបភាពទំនិញជោគជ័យ!', `បានធ្វើបច្ចុប្បន្នភាពរូបភាពសម្រាប់ ${p.nameKh} (${uploadedUrls.length} សន្លឹក)។`);
+      renderView();
+      if (document.getElementById('pimEditModal') && !document.getElementById('pimEditModal').classList.contains('hidden')) {
+        openPimEditModal(pid);
+      }
+    }
+
+    function calcTrustScore(factors) {
+      const f = factors || { identity: 20, compliance: 10, transaction: 15, rating: 15, financial: 8, activity: 8 };
+      const total = Number(f.identity) + Number(f.compliance) + Number(f.transaction) + Number(f.rating) + Number(f.financial) + Number(f.activity);
+      const score = Math.round(total * 10) / 10;
+      const grade = score >= 95 ? 'A+' : score >= 85 ? 'A' : score >= 75 ? 'B+' : 'B';
+      return { score, grade };
+    }
+
+    function logAudit(type, detail) {
+      state.auditLogs.unshift({ time: new Date().toTimeString().split(' ')[0], type, actor: 'MSN-KH-00000001', detail });
+    }
+
+    function notify(title, msg) {
+      const area = document.getElementById('toastArea');
+      if (!area) return;
+      const div = document.createElement('div');
+      div.className = 'pointer-events-auto bg-msnBlue-900 text-white border-l-4 border-emerald-400 rounded-xl p-3 shadow-xl text-xs';
+      div.innerHTML = `<div class="font-bold text-amber-400">${title}</div><div class="mt-0.5">${msg}</div>`;
+      area.appendChild(div);
+      setTimeout(() => { if (div.parentElement) div.remove(); }, 4000);
+    }
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('sidebarBackdrop').classList.toggle('hidden');
+    }
+
+    function toggleNotifDrawer() {
+      const d = document.getElementById('notifDrawer');
+      const list = document.getElementById('notifList');
+      list.innerHTML = state.notifications.map(n => `
+        <div class="p-2.5 rounded-xl bg-white border border-amber-300">
+          <div class="font-bold text-msnBlue-900">${n.title}</div>
+          <div class="text-[11px] text-slate-700 mt-0.5">${n.body}</div>
+        </div>
+      `).join('');
+      d.classList.toggle('hidden');
+    }
+
+    function changeLanguage(lang) {
+      state.lang = lang;
+      document.documentElement.lang = lang;
+      const dict = I18N[lang] || I18N.km;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (dict[k]) el.textContent = dict[k];
+      });
+      renderView();
+    }
+
+    function handleGlobalSearch(val) {
+      state.globalSearch = val;
+      if (val.trim().length > 0 && state.activeModule !== 'marketplace') {
+        switchModule('marketplace');
+      } else {
+        renderView();
+      }
+    }
+
+    function switchModule(mod) {
+      state.activeModule = mod;
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('nav-active'));
+      const btn = document.getElementById(`nav-${mod}`);
+      if (btn) btn.classList.add('nav-active');
+      if (window.innerWidth < 1024) {
+        const sb = document.getElementById('sidebar');
+        if (!sb.classList.contains('-translate-x-full')) toggleSidebar();
+      }
+      renderView();
+    }
+
+    // =========================================================================
+    // 3B. SELF-CONTAINED SHAREABLE LINK PAYLOAD & SOCIAL SHARE (TG / WA / MESSENGER)
+    // =========================================================================
+    function encodeSharePayload(obj) {
+      try {
+        const jsonStr = JSON.stringify(obj);
+        const bytes = new TextEncoder().encode(jsonStr);
+        let bin = '';
+        bytes.forEach(b => { bin += String.fromCharCode(b); });
+        return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function decodeSharePayload(token) {
+      try {
+        let b64 = token.replace(/-/g, '+').replace(/_/g, '/');
+        while (b64.length % 4) b64 += '=';
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return JSON.parse(new TextDecoder().decode(bytes));
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function buildProductShareUrl(p) {
+      const v = getActiveVariant(p);
+      const price = v ? v.price : p.retailPrice;
+      const imgs = getAllAttachedProductImages(p);
+      const baseHref = window.location.href.split('#')[0].split('?')[0];
+      const baseUrl = baseHref.startsWith('http') ? baseHref : 'https://msn.mohaseri.org/marketplace';
+      const compactPayload = {
+        id: p.id,
+        sku: p.sku,
+        nameKh: p.nameKh,
+        nameEn: p.nameEn,
+        priceUsd: price,
+        weight: p.weight,
+        dimensions: p.dimensions,
+        origin: p.origin,
+        photosCount: imgs.length,
+        hasLocalPhotos: imgs.some(src => src.startsWith('data:image/'))
+      };
+      const encoded = encodeSharePayload(compactPayload);
+      return `${baseUrl}?pid=${encodeURIComponent(p.id)}&msn_share=${encodeURIComponent(encoded)}`;
+    }
+
+    function buildProductShareText(p) {
+      const v = getActiveVariant(p);
+      const price = v ? v.price : p.retailPrice;
+      const imgs = getAllAttachedProductImages(p);
+      return [
+        `🛍️ ${p.nameKh} (${p.nameEn})`,
+        `💰 តម្លៃ: ${fmtKhr(price)} / ${fmtUsd(price)}`,
+        `📦 ខ្នាត/ទម្ងន់: ${p.weight} | ទំហំ: ${p.dimensions}`,
+        `📍 ប្រភព: ${p.origin} | កូដ: ${p.sku}`,
+        `🖼️ រូបភាពមុខទំនិញភ្ជាប់: ${imgs.length} សន្លឹក`
+      ].join('\n');
+    }
+
+    function openDirectShareModal(pid) {
+      const p = state.products.find(x => x.id === pid);
+      if (!p) return;
+      const shareUrl = buildProductShareUrl(p);
+      const shareText = buildProductShareText(p);
+      const fullMessage = `${shareText}\n🔗 Link: ${shareUrl}`;
+      const imgs = getAllAttachedProductImages(p);
+      const hasLocalDataUrl = imgs.some(s => s.startsWith('data:image/'));
+
+      const tgHref = `https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`;
+      const waHref = `https://api.whatsapp.com/send?text=${encodeURIComponent(fullMessage)}`;
+      const msgHref = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}&quote=${encodeURIComponent(shareText)}`;
+
+      document.getElementById('shareModalTitle').textContent = `ចែករំលែកទំនិញ៖ ${p.nameKh} (${imgs.length} រូបភាព)`;
+      document.getElementById('directShareModalBody').innerHTML = `
+        <!-- Why Images Need HTTPS CDN for Bot Thumbnails + Instant Solution -->
+        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 space-y-1.5">
+          <div class="font-extrabold text-xs">ℹ️ ហេតុអ្វីបានជា Telegram / WhatsApp / Messenger ត្រូវការ HTTPS Image URL?</div>
+          <p class="text-[11px] leading-relaxed">
+            រូបភាពដែលលោកអ្នកទាញចូលពីទូរសព្ទ ឬកុំព្យូទ័រផ្ទាល់ ត្រូវបានរក្សាទុកជា <code class="font-mono bg-white px-1 rounded">Base64 Data URL</code> ក្នុង Browser ។
+            ម៉ាស៊ីន Preview របស់ Telegram, WhatsApp និង Messenger អាចទាញរូបភាពបង្ហាញលើ Link Preview បានលុះត្រាតែរូបភាពនោះមានអាសយដ្ឋាន <code class="font-mono bg-white px-1 rounded">https://...</code> សាធារណៈ។
+            <strong>ដំណោះស្រាយ៖</strong> ប្រព័ន្ធបានភ្ជាប់ព័ត៌មានទំនិញចូលក្នុង Link ហើយលោកអ្នកអាចចុច <strong>«ទាញយករូបភាពទាំងអស់»</strong> ដើម្បីផ្ញើរូបភាពពិតជាមួយ Link ទៅក្នុង Telegram, WhatsApp ឬ Messenger បានភ្លាមៗ!
+          </p>
+        </div>
+
+        <!-- All Attached Product Images Preview + Download All Button -->
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-extrabold text-msnBlue-900">គ្រប់រូបភាពមុខទំនិញដែលបានភ្ជាប់ (${imgs.length} រូបភាព — 100% Full Aspect):</span>
+            <button type="button" onclick="downloadAllProductPhotos('${p.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow">
+              ⬇ ទាញយករូបភាពទាំងអស់ (${imgs.length}) ដើម្បីផ្ញើក្នុង Chat
+            </button>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            ${imgs.map((src, i) => `
+              <div class="relative h-32 rounded-xl overflow-hidden border border-slate-300 bg-slate-950">
+                <img src="${src}" alt="Photo ${i + 1}" class="msn-full-aspect-img" />
+                <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-slate-900/90 text-amber-300 font-mono text-[9px] font-bold">រូបទី ${i + 1}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Direct Channel Buttons: Telegram, WhatsApp, Messenger -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <a href="${tgHref}" target="_blank" rel="noopener noreferrer" onclick="logAudit('SHARE_TELEGRAM','${p.id}')" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold shadow text-center">
+            <span>✈️ ផ្ញើតាម Telegram</span>
+          </a>
+          <a href="${waHref}" target="_blank" rel="noopener noreferrer" onclick="logAudit('SHARE_WHATSAPP','${p.id}')" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow text-center">
+            <span>💬 ផ្ញើតាម WhatsApp</span>
+          </a>
+          <a href="${msgHref}" target="_blank" rel="noopener noreferrer" onclick="logAudit('SHARE_MESSENGER','${p.id}')" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-extrabold shadow text-center">
+            <span>⚡ ផ្ញើតាម Messenger</span>
+          </a>
+        </div>
+
+        <!-- Copyable Link & Full Product Summary -->
+        <div class="space-y-1.5">
+          <label class="block font-bold text-msnBlue-900">Link & ព័ត៌មានទំនិញសម្រាប់ចម្លងផ្ញើ (Copy & Paste):</label>
+          <textarea id="directShareTextarea" rows="4" readonly class="w-full p-3 rounded-xl border border-slate-300 bg-slate-50 font-mono text-[11px] text-slate-900">${fullMessage}</textarea>
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="copyDirectShareText()" class="px-4 py-2 rounded-xl bg-msnBlue-900 hover:bg-msnBlue-800 text-white font-extrabold">📋 ចម្លងព័ត៌មាន និង Link</button>
+          </div>
+        </div>
+      `;
+
+      const modal = document.getElementById('directShareModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDirectShareModal() {
+      const modal = document.getElementById('directShareModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function copyDirectShareText() {
+      const ta = document.getElementById('directShareTextarea');
+      if (!ta) return;
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      notify('បានចម្លងព័ត៌មាន និង Link!', 'លោកអ្នកអាច Paste ផ្ញើទៅសមាជិកតាម Telegram, WhatsApp ឬ Messenger បានភ្លាមៗ។');
+    }
+
+    function downloadAllProductPhotos(pid) {
+      const p = state.products.find(x => x.id === pid);
+      if (!p) return;
+      const imgs = getAllAttachedProductImages(p);
+      imgs.forEach((src, i) => {
+        const a = document.createElement('a');
+        a.href = src;
+        a.download = `${p.sku || p.id}_Photo_${i + 1}.jpg`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      });
+      notify('កំពុងទាញយករូបភាពទាំងអស់!', `បានទាញយករូបភាព ${imgs.length} សន្លឹក ដើម្បីភ្ជាប់ផ្ញើក្នុង Telegram / WhatsApp / Messenger។`);
+    }
+
+    function checkIncomingSharedProductFromUrl() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const pid = params.get('pid');
+        const token = params.get('msn_share');
+        if (!pid && !token) return;
+        const decoded = token ? decodeSharePayload(token) : null;
+        const localProd = state.products.find(x => x.id === pid);
+        const banner = document.getElementById('sharedProductBanner');
+        if (!banner) return;
+
+        const title = localProd ? `${localProd.nameKh} (${localProd.nameEn})` : (decoded ? `${decoded.nameKh} (${decoded.nameEn})` : 'MSN Shared Product');
+        const price = localProd ? (getActiveVariant(localProd)?.price || localProd.retailPrice) : (decoded?.priceUsd || 0);
+        const weight = localProd ? localProd.weight : (decoded?.weight || 'Standard');
+        const dim = localProd ? localProd.dimensions : (decoded?.dimensions || 'Standard');
+        const imgs = localProd ? getAllAttachedProductImages(localProd) : [];
+
+        banner.innerHTML = `
+          <div class="max-w-[1620px] mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="text-[10px] font-mono text-amber-400 font-bold">SHARED MARKETPLACE PRODUCT • OPENED FROM LINK</div>
+              <div class="text-base font-extrabold text-white">${title}</div>
+              <div class="font-mono text-emerald-300 font-bold">${fmtKhr(price)} • ${fmtUsd(price)} | ទម្ងន់: ${weight} | ទំហំ: ${dim}</div>
+              ${imgs.length > 0 ? `
+                <div class="flex flex-wrap gap-2 pt-2">
+                  ${imgs.map((src, i) => `
+                    <div class="w-20 h-20 rounded-xl overflow-hidden border border-amber-400 bg-slate-900">
+                      <img src="${src}" alt="Shared Photo ${i + 1}" class="msn-full-aspect-img" />
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+            <button onclick="document.getElementById('sharedProductBanner').classList.add('hidden')" class="px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-extrabold">✕ បិទផ្ទាំងនេះ</button>
+          </div>
+        `;
+        banner.classList.remove('hidden');
+        switchModule('marketplace');
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 4. MODULE 1: EXECUTIVE DASHBOARD / NATIONAL COMMAND CENTER (PRIORITY 9 & UI/UX)
+    // =========================================================================
+    function renderDashboard() {
+      const totalMembers = PROVINCES_DATA.reduce((s, p) => s + p.members, 0);
+      const totalBusinesses = PROVINCES_DATA.reduce((s, p) => s + p.businesses, 0);
+      const totalSuppliers = PROVINCES_DATA.reduce((s, p) => s + p.suppliers, 0);
+      const totalTxValue = PROVINCES_DATA.reduce((s, p) => s + p.volumeUsd, 0);
+
+      const kpis = [
+        { label: 'Total Members', val: totalMembers.toLocaleString(), sub: 'Target: 10,000,000+ Scale', color: 'text-msnBlue-900' },
+        { label: 'Total Businesses', val: totalBusinesses.toLocaleString(), sub: 'Target: 780,000+ Locations', color: 'text-indigo-800' },
+        { label: 'Total Products (PIM)', val: `${state.products.length} SKUs / ${state.products.reduce((s,p)=>s+(p.variants?p.variants.length:1),0)} Variants`, sub: 'GS1 & Multi-Variant', color: 'text-emerald-800' },
+        { label: 'Total Suppliers', val: totalSuppliers.toLocaleString(), sub: '100% Compliance Verified', color: 'text-amber-800' },
+        { label: 'Total Transactions', val: '184,920', sub: 'Real-Time Atomic Ledger', color: 'text-sky-800' },
+        { label: 'Transaction Value', val: fmtUsd(totalTxValue), sub: fmtKhr(totalTxValue), color: 'text-emerald-700' },
+        { label: 'Wallet Volume', val: fmtUsd(state.wallet.walletBalanceUsd + state.wallet.savingsBalanceUsd), sub: `${state.wallet.msnCoins.toLocaleString()} MSN Coins`, color: 'text-purple-800' },
+        { label: 'National Trust Index', val: '95.8 / 100', sub: 'Grade A+ Ecosystem', color: 'text-amber-700' }
+      ];
+
+      return `
+        <div class="space-y-6 text-xs">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+            ${kpis.map(k => `
+              <div class="bg-white rounded-2xl border border-slate-300 p-4 shadow-xs">
+                <div class="text-[11px] font-mono font-bold text-slate-500 uppercase">${k.label}</div>
+                <div class="text-lg sm:text-xl font-extrabold font-mono ${k.color} mt-1">${k.val}</div>
+                <div class="text-[11px] text-slate-600 font-semibold mt-0.5">${k.sub}</div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+            <div class="xl:col-span-7 bg-white rounded-2xl border border-slate-300 p-5 shadow-xs space-y-4">
+              <div class="flex items-center justify-between pb-2 border-b border-slate-200">
+                <h2 class="text-sm font-extrabold text-msnBlue-900">Geographic Dashboard — Province Rankings, Business Density & Market Activity</h2>
+                <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-mono font-bold text-[10px]">LIVE 25 PROVINCES</span>
+              </div>
+              <div class="space-y-3">
+                ${PROVINCES_DATA.map((p, idx) => {
+                  const pct = Math.min(100, Math.round((p.volumeUsd / 4500000) * 100));
+                  return `
+                    <div class="space-y-1">
+                      <div class="flex justify-between font-bold">
+                        <span>#${idx + 1} ${p.kh} (${p.en}) — <span class="text-slate-500 font-normal">${p.businesses.toLocaleString()} Businesses • ${p.suppliers.toLocaleString()} Suppliers</span></span>
+                        <span class="font-mono text-msnBlue-900">${fmtUsd(p.volumeUsd)} (${fmtKhr(p.volumeUsd)})</span>
+                      </div>
+                      <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+                        <div class="h-full bg-gradient-to-r from-msnBlue-900 to-amber-500" style="width:${pct}%"></div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="xl:col-span-5 bg-white rounded-2xl border border-slate-300 p-5 shadow-xs space-y-4">
+              <h2 class="text-sm font-extrabold text-msnBlue-900 pb-2 border-b border-slate-200">Transaction & Business Growth Metrics (Q1–Q4)</h2>
+              <div class="grid grid-cols-4 gap-2 items-end h-40 pt-4 px-2 bg-slate-50 rounded-xl border border-slate-200">
+                ${[
+                  { q: 'Q1', h: '45%', val: '$2.1M' },
+                  { q: 'Q2', h: '62%', val: '$3.4M' },
+                  { q: 'Q3', h: '80%', val: '$4.8M' },
+                  { q: 'Q4', h: '96%', val: '$6.2M' }
+                ].map(b => `
+                  <div class="flex flex-col items-center justify-end h-full gap-1">
+                    <span class="font-mono font-bold text-[10px] text-msnBlue-900">${b.val}</span>
+                    <div class="w-full bg-msnBlue-900 rounded-t-lg" style="height:${b.h}"></div>
+                    <span class="font-mono font-bold text-slate-700">${b.q}</span>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 space-y-1">
+                <div class="font-extrabold">Ecosystem Readiness Summary:</div>
+                <div>• Enterprise Marketplace + Multi-Variant PIM Active</div>
+                <div>• 6-Factor Transparent Trust Score & 5-Tier Member Lifecycle</div>
+                <div>• ISO 9001, 27001, 27701, 42001, GS1, OpenAPI & SOC 2 Aligned</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 5. MODULE 2: MEMBER MANAGEMENT SYSTEM & TRUST SCORE FRAMEWORK
+    // =========================================================================
+    function renderMembersAndTrust() {
+      const selMember = state.members.find(m => m.id === state.selectedMemberId) || state.members[0];
+      const trust = calcTrustScore(selMember.trustFactors);
+      const weights = [
+        { label: 'Identity Verification (25%)', val: selMember.trustFactors.identity, max: 25 },
+        { label: 'Business Compliance (15%)', val: selMember.trustFactors.compliance, max: 15 },
+        { label: 'Transaction History (20%)', val: selMember.trustFactors.transaction, max: 20 },
+        { label: 'Customer Ratings (20%)', val: selMember.trustFactors.rating, max: 20 },
+        { label: 'Financial Behavior (10%)', val: selMember.trustFactors.financial, max: 10 },
+        { label: 'Platform Activity (10%)', val: selMember.trustFactors.activity, max: 10 }
+      ];
+
+      return `
+        <div class="space-y-6 text-xs">
+          <div class="bg-msnBlue-900 text-white rounded-2xl p-5 shadow flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="font-mono text-amber-400 font-bold text-[11px]">PRIORITY 3 & 4 • MEMBER LIFECYCLE & TRANSPARENT TRUST SCORE</div>
+              <h2 class="text-base sm:text-lg font-extrabold">ប្រព័ន្ធគ្រប់គ្រងវដ្តជីវិតសមាជិក (Standard → Diamond) និងការគណនា Trust Score</h2>
+            </div>
+            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] font-bold">
+              ${['Standard', 'Silver', 'Gold', 'Platinum', 'Diamond'].map(tr => `
+                <span class="px-2.5 py-1 rounded-lg ${selMember.tier===tr?'bg-amber-400 text-slate-950':'bg-msnBlue-800 text-slate-200'}">${tr}</span>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+            <div class="xl:col-span-7 bg-white rounded-2xl border border-slate-300 p-5 shadow-xs space-y-3">
+              <h3 class="text-sm font-extrabold text-msnBlue-900">បញ្ជីសមាជិក (e-KYC • Referral Hierarchy • Training • Certifications)</h3>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-slate-100 border-y border-slate-300 text-slate-700 font-bold">
+                      <th class="p-2.5">Member ID</th>
+                      <th class="p-2.5">ឈ្មោះ & Tier</th>
+                      <th class="p-2.5">e-KYC</th>
+                      <th class="p-2.5">Referrals / Certs</th>
+                      <th class="p-2.5 text-right">Trust Score</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200">
+                    ${state.members.map(m => {
+                      const ts = calcTrustScore(m.trustFactors);
+                      const isSel = m.id === selMember.id;
+                      return `
+                        <tr onclick="state.selectedMemberId='${m.id}';renderView()" class="cursor-pointer ${isSel?'bg-amber-50':'hover:bg-slate-50'}">
+                          <td class="p-2.5 font-mono font-bold text-msnBlue-900">${m.id}</td>
+                          <td class="p-2.5"><div class="font-bold text-slate-950">${m.nameKh}</div><span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-900 font-mono text-[10px] font-bold">${m.tier}</span></td>
+                          <td class="p-2.5 text-emerald-800 font-bold">${m.kycStatus}</td>
+                          <td class="p-2.5 font-mono">${m.referralsCount} Refs • ${m.certsCount} Certs</td>
+                          <td class="p-2.5 text-right font-mono font-extrabold text-msnBlue-900">${ts.score}/100 (${ts.grade})</td>
+                        </tr>
+                      `;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-300 space-y-2">
+                <div class="font-extrabold text-msnBlue-900">Membership History, Referral Hierarchy & Achievements — ${selMember.nameKh}</div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <div class="p-2.5 rounded-lg bg-white border"><strong>Referral Parent:</strong> <span class="font-mono">${selMember.referralParent}</span> (${selMember.referralsCount} Direct)</div>
+                  <div class="p-2.5 rounded-lg bg-white border"><strong>Training & Certs:</strong> ${selMember.trainingDone} Courses • ${selMember.certsCount} ISO/MSN Certs</div>
+                  <div class="p-2.5 rounded-lg bg-white border"><strong>Wallet Link:</strong> <span class="font-mono text-emerald-700 font-bold">Active & Synced</span></div>
+                </div>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  ${selMember.achievements.map(a => `<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-950 border border-amber-300 font-bold">🏅 ${a}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+
+            <div class="xl:col-span-5 bg-white rounded-2xl border border-slate-300 p-5 shadow-xs space-y-4">
+              <div class="flex items-center justify-between pb-2 border-b border-slate-200">
+                <div>
+                  <div class="font-mono text-[10px] font-bold text-amber-800">TRANSPARENT TRUST METHODOLOGY</div>
+                  <h3 class="text-sm font-extrabold text-msnBlue-900">${selMember.nameKh} — Trust Grade: ${trust.grade}</h3>
+                </div>
+                <div class="text-right font-mono">
+                  <div class="text-2xl font-extrabold text-emerald-700">${trust.score}</div>
+                  <div class="text-[10px] font-bold text-emerald-800">${selMember.trustTrend}</div>
+                </div>
+              </div>
+
+              <div class="space-y-2.5">
+                ${weights.map(w => `
+                  <div>
+                    <div class="flex justify-between font-bold text-slate-800 mb-0.5">
+                      <span>${w.label}</span>
+                      <span class="font-mono">${w.val} / ${w.max}</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                      <div class="h-full bg-emerald-600" style="width:${Math.round((w.val/w.max)*100)}%"></div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="p-3 rounded-xl bg-blue-50 border border-blue-200 space-y-1">
+                <div class="font-bold text-msnBlue-900">Trust Reasons:</div>
+                <div class="text-slate-800">${selMember.trustReasons}</div>
+                <div class="font-bold text-msnBlue-900 pt-1">Trust History:</div>
+                <div class="font-mono text-[11px] text-slate-700">${selMember.trustHistory.join('  →  ')}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. MODULE 3: SUPPLIER & BUSINESS PORTAL + NATIONAL DATABASE
+    // =========================================================================
+    function renderBusinessesAndSupplierPortal() {
+      return `
+        <div class="space-y-6 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-4 rounded-2xl border border-slate-300 shadow-xs">
+            <div>
+              <span class="font-mono font-bold text-indigo-800">PRIORITY 2 & 8 • DEDICATED SUPPLIER PORTAL & NATIONWIDE BUSINESS DATABASE</span>
+              <h2 class="text-base font-extrabold text-msnBlue-900">វិបផតថលអ្នកផ្គត់ផ្គង់ អាជីវកម្ម និងមូលដ្ឋានទិន្នន័យពាណិជ្ជកម្មទូទាំងប្រទេស</h2>
+            </div>
+            <div class="flex gap-2 font-bold">
+              <button onclick="state.businessSubTab='supplier_portal';renderView()" class="px-3.5 py-2 rounded-xl ${state.businessSubTab==='supplier_portal'?'bg-msnBlue-900 text-white':'bg-slate-100 text-slate-800'}">Supplier & Business Portal</button>
+              <button onclick="state.businessSubTab='national_registry';renderView()" class="px-3.5 py-2 rounded-xl ${state.businessSubTab==='national_registry'?'bg-msnBlue-900 text-white':'bg-slate-100 text-slate-800'}">National Hierarchy (Country → Village)</button>
+            </div>
+          </div>
+
+          ${state.businessSubTab === 'supplier_portal' ? `
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+              <form onsubmit="registerNewSupplier(event)" class="xl:col-span-4 bg-white rounded-2xl border border-slate-300 p-5 shadow-xs space-y-3">
+                <h3 class="text-sm font-extrabold text-msnBlue-900 pb-2 border-b border-slate-200">Register Supplier / Business</h3>
+                <div>
+                  <label class="block font-bold mb-1">ឈ្មោះក្រុមហ៊ុន / អ្នកផ្គត់ផ្គង់ *</label>
+                  <input id="supName" type="text" required placeholder="ឧ. ក្រុមហ៊ុន កសិផលខ្មែរ អ៊ិចស្ពត" class="w-full px-3 py-2 border rounded-xl" />
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="block font-bold mb-1">ប្រភេទ (Registry Type)</label>
+                    <select id="supType" class="w-full px-2.5 py-2 border rounded-xl bg-white font-semibold">
+                      <option value="Supplier">Supplier</option>
+                      <option value="Manufacturer">Manufacturer</option>
+                      <option value="Distributor">Distributor</option>
+                      <option value="Retailer">Retailer</option>
+                      <option value="Service Provider">Service Provider</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block font-bold mb-1">លេខចុះបញ្ជី MOC / Tax ID</label>
+                    <input id="supRegNo" type="text" required value="K006-90270999" class="w-full px-2.5 py-2 border rounded-xl font-mono" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block font-bold mb-1">ខេត្ត / រាជធានី</label>
+                  <select id="supProv" class="w-full px-3 py-2 border rounded-xl bg-white">
+                    ${PROVINCES_DATA.map(p => `<option value="${p.kh}">${p.kh} (${p.en})</option>`).join('')}
+                  </select>
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold">✓ ចុះឈ្មោះ និងផ្ទៀងផ្ទាត់អាជីវកម្ម</button>
+              </form>
+
+              <div class="xl:col-span-8 bg-white rounded-2xl border border-slate-300 p-5 shadow-xs space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="text-sm font-extrabold text-msnBlue-900">Supplier & Business Operations (Stock, Pricing, Orders, Shipments, Analytics, Compliance)</h3>
+                  <button onclick="switchModule('marketplace');state.marketSubTab='pim_add';renderView()" class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-extrabold">+ Upload Product</button>
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left border-collapse">
+                    <thead>
+                      <tr class="bg-slate-100 border-y border-slate-300 text-slate-700 font-bold">
+                        <th class="p-2.5">Business ID</th>
+                        <th class="p-2.5">ឈ្មោះអាជីវកម្ម</th>
+                        <th class="p-2.5">ប្រភេទ</th>
+                        <th class="p-2.5">Compliance Docs</th>
+                        <th class="p-2.5 text-right">Trust Score</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200">
+                      ${state.businesses.map(b => `
+                        <tr>
+                          <td class="p-2.5 font-mono font-bold text-msnBlue-900">${b.id}</td>
+                          <td class="p-2.5 font-bold text-slate-950">${b.name}<div class="text-[10px] font-mono text-slate-500">${b.regNo} • ${b.province}</div></td>
+                          <td class="p-2.5"><span class="px-2 py-0.5 rounded bg-blue-50 text-msnBlue-900 font-bold border border-blue-200">${b.type}</span></td>
+                          <td class="p-2.5 font-mono text-[11px] text-emerald-800 font-bold">${b.complianceDocs}</td>
+                          <td class="p-2.5 text-right font-mono font-extrabold text-emerald-700">${b.trustScore}/100</td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          ` : `
+            <div class="bg-white rounded-2xl border border-slate-300 p-5 shadow-xs space-y-4">
+              <h3 class="text-sm font-extrabold text-msnBlue-900">Nationwide Business Hierarchy: Country → Province → District → Commune → Village</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-5 gap-3">
+                <div class="p-3 rounded-xl bg-slate-50 border">
+                  <div class="text-[10px] font-mono font-bold text-slate-500">1. COUNTRY</div>
+                  <div class="font-extrabold text-msnBlue-900 mt-1">🇰🇭 Cambodia (KH)</div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 border">
+                  <div class="text-[10px] font-mono font-bold text-slate-500">2. PROVINCE (២៥ រាជធានី-ខេត្ត)</div>
+                  <select onchange="state.geoProvince=this.value;renderView()" class="w-full mt-1 font-bold bg-white border rounded px-2 py-1">
+                    ${PROVINCES_DATA.map(p => `<option value="${p.kh}" ${state.geoProvince===p.kh?'selected':''}>${p.kh}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 border">
+                  <div class="text-[10px] font-mono font-bold text-slate-500">3. DISTRICT (ស្រុក / ខណ្ឌ)</div>
+                  <input type="text" value="${state.geoDistrict}" onchange="state.geoDistrict=this.value" class="w-full mt-1 font-bold bg-white border rounded px-2 py-1" />
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 border">
+                  <div class="text-[10px] font-mono font-bold text-slate-500">4. COMMUNE (ឃុំ / សង្កាត់)</div>
+                  <input type="text" value="${state.geoCommune}" onchange="state.geoCommune=this.value" class="w-full mt-1 font-bold bg-white border rounded px-2 py-1" />
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 border">
+                  <div class="text-[10px] font-mono font-bold text-slate-500">5. VILLAGE (ភូមិ)</div>
+                  <input type="text" value="${state.geoVillage}" onchange="state.geoVillage=this.value" class="w-full mt-1 font-bold bg-white border rounded px-2 py-1" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-6 gap-2.5 text-center font-bold">
+                ${['Members: 139,800', 'Suppliers: 4,730', 'Retailers: 12,400', 'Distributors: 2,180', 'Manufacturers: 940', 'Service Providers: 3,260'].map(tag => `
+                  <div class="p-3 rounded-xl bg-blue-50 border border-blue-200 text-msnBlue-900">${tag}</div>
+                `).join('')}
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function registerNewSupplier(e) {
+      e.preventDefault();
+      const name = document.getElementById('supName').value.trim();
+      const type = document.getElementById('supType').value;
+      const regNo = document.getElementById('supRegNo').value.trim();
+      const province = document.getElementById('supProv').value;
+      const id = `BUS-${String(state.businesses.length + 1).padStart(3, '0')}`;
+      state.businesses.unshift({ id, type, name, regNo, province, verified: true, trustScore: 95.0, complianceDocs: 'MOC • Tax • GS1 Verified' });
+      logAudit('SUPPLIER_REGISTERED', `${id} (${name})`);
+      notify('ចុះឈ្មោះអ្នកផ្គត់ផ្គង់ជោគជ័យ!', `${name} (${type}) ត្រូវបានបញ្ចូលក្នុងបញ្ជីជាតិ។`);
+      renderView();
+    }
+
+    // =========================================================================
+    // 7. MODULE 4: ENTERPRISE MARKETPLACE & PRODUCT CENTER / PIM
+    // =========================================================================
+    function renderMarketplaceAndPim() {
+      const q = (state.globalSearch || '').toLowerCase().trim();
+      const filtered = state.products.filter(p => {
+        if (!q) return true;
+        const vHit = (p.variants || []).some(v => v.sku.toLowerCase().includes(q) || v.barcode.includes(q) || v.label.toLowerCase().includes(q));
+        return p.nameKh.toLowerCase().includes(q) || p.nameEn.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q) || p.barcode.includes(q) || vHit;
+      });
+
+      const cartTotalUsd = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+      return `
+        <div class="space-y-6 text-xs">
+          <!-- Sub-Navigation Tabs for Marketplace & PIM Product Center -->
+          <div class="bg-white rounded-2xl border border-slate-300 p-3.5 shadow-xs flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-1.5 font-bold">
+              <button onclick="state.marketSubTab='shop';renderView()" class="px-3 py-1.5 rounded-xl ${state.marketSubTab==='shop'?'bg-msnBlue-900 text-white':'bg-slate-100 text-slate-800'}">Marketplace & Variants</button>
+              <button onclick="state.marketSubTab='pim_list';renderView()" class="px-3 py-1.5 rounded-xl ${state.marketSubTab==='pim_list'?'bg-msnBlue-900 text-white':'bg-slate-100 text-slate-800'}">PIM Product Center (${state.products.length})</button>
+              <button onclick="state.marketSubTab='pim_add';renderView()" class="px-3 py-1.5 rounded-xl ${state.marketSubTab==='pim_add'?'bg-amber-500 text-slate-950':'bg-amber-50 text-amber-950 border border-amber-300'}">+ Add PIM Product</button>
+              <button onclick="state.marketSubTab='compare';renderView()" class="px-3 py-1.5 rounded-xl ${state.marketSubTab==='compare'?'bg-msnBlue-900 text-white':'bg-slate-100 text-slate-800'}">Compare (${state.compareList.length}) & Wishlist (${state.wishlist.length})</button>
+              <button onclick="state.marketSubTab='orders';renderView()" class="px-3 py-1.5 rounded-xl ${state.marketSubTab==='orders'?'bg-msnBlue-900 text-white':'bg-slate-100 text-slate-800'}">Order Tracking (${state.orders.length})</button>
+            </div>
+            <button onclick="exportPimCsv()" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 font-bold text-msnBlue-900">⬇ Bulk Export CSV</button>
+          </div>
+
+          ${state.marketSubTab === 'shop' ? `
+            <!-- Quick Product Entry Box (ឈ្មោះ ខ្នាត ទម្ងន់ ទំហំ តម្លៃរៀល/ដុល្លារ និងរូបភាព) -->
+            <form onsubmit="submitQuickProductBox(event)" class="bg-white rounded-2xl border-2 border-amber-500 p-4 shadow-xs space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="font-mono font-bold text-amber-800 text-[10px]">QUICK PRODUCT ENTRY • NATIONAL (KHR ៛) & INTERNATIONAL (USD $ • GS1)</span>
+                  <h3 class="text-sm font-extrabold text-msnBlue-900">ប្រអប់បំពេញព័ត៌មានមុខទំនិញ (ឈ្មោះ ខ្នាត ទម្ងន់ ទំហំ តម្លៃរៀល/ដុល្លារ និងរូបភាព)</h3>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 font-bold text-[10px]">100% Full Aspect • Auto KHR/USD Sync</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+                <div class="md:col-span-3">
+                  <label class="block font-bold text-slate-800 mb-1">ឈ្មោះមុខទំនិញ (ខ្មែរ) *</label>
+                  <input id="quickProdNameKh" type="text" required placeholder="ឧ. ម្រេចកំពតសរីរាង្គ MSN" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-slate-50 focus:bg-white focus:border-msnBlue-700" />
+                </div>
+                <div class="md:col-span-3">
+                  <label class="block font-bold text-slate-800 mb-1">Product Name (English) *</label>
+                  <input id="quickProdNameEn" type="text" required placeholder="e.g. Organic Kampot Pepper" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-slate-50 focus:bg-white focus:border-msnBlue-700" />
+                </div>
+                <div class="md:col-span-2">
+                  <label class="block font-bold text-slate-800 mb-1">តម្លៃដុល្លារ (USD $) *</label>
+                  <input id="quickProdPriceUsd" type="number" step="0.01" min="0.01" required value="15.00" oninput="syncQuickPriceFromUsd(this.value)" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-mono font-bold bg-slate-50 focus:bg-white" />
+                </div>
+                <div class="md:col-span-2">
+                  <label class="block font-bold text-slate-800 mb-1">តម្លៃលុយរៀល (KHR ៛) *</label>
+                  <input id="quickProdPriceKhr" type="number" step="100" min="100" required value="${Math.round(15 * state.fxRate)}" oninput="syncQuickPriceFromKhr(this.value)" class="w-full px-3 py-2 border border-amber-400 rounded-xl font-mono font-bold bg-amber-50/50 focus:bg-white text-msnBlue-900" />
+                </div>
+                <div class="md:col-span-2">
+                  <label class="block font-bold text-slate-800 mb-1">រូបភាពមុខទំនិញ *</label>
+                  <label class="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border-2 border-dashed border-msnBlue-700 bg-blue-50 hover:bg-blue-100 text-msnBlue-900 font-extrabold cursor-pointer text-center">
+                    <span>📷 ជ្រើសរូបភាព</span>
+                    <input id="quickProdFiles" type="file" accept="image/*" multiple onchange="previewQuickProductImages(this.files)" class="hidden" />
+                  </label>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-3 items-end pt-1">
+                <div class="md:col-span-3">
+                  <label class="block font-bold text-slate-800 mb-1">ខ្នាត (Unit / Scale)</label>
+                  <input id="quickProdUnit" type="text" value="កញ្ចប់ (Pack / Bag)" placeholder="ឧ. ថង់, កញ្ចប់, ដប, ប្រអប់" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-slate-50 focus:bg-white" />
+                </div>
+                <div class="md:col-span-3">
+                  <label class="block font-bold text-slate-800 mb-1">ទម្ងន់ (Weight)</label>
+                  <input id="quickProdWeight" type="text" value="1kg" placeholder="ឧ. 500g, 1kg, 5kg, 25kg" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-slate-50 focus:bg-white font-mono" />
+                </div>
+                <div class="md:col-span-4">
+                  <label class="block font-bold text-slate-800 mb-1">ទំហំ (Dimensions / Size)</label>
+                  <input id="quickProdSize" type="text" value="25×18×8 cm (Medium)" placeholder="ឧ. 25×18×8 cm ឬ Size M / L / XL" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-slate-50 focus:bg-white font-mono" />
+                </div>
+                <div class="md:col-span-2">
+                  <button type="submit" class="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow">+ បញ្ចូលទំនិញ</button>
+                </div>
+              </div>
+              <div id="quickProdImgPreview" class="flex flex-wrap gap-2"></div>
+            </form>
+
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+              <div class="xl:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+                ${filtered.map(p => {
+                  const v = getActiveVariant(p);
+                  const price = v ? v.price : p.retailPrice;
+                  const stock = v ? v.stock : p.currentStock;
+                  const img = v ? v.img : (p.galleryImages && p.galleryImages[0]) || makeProductSvg(p.nameEn);
+                  const wished = state.wishlist.includes(p.id);
+                  const photoCount = getAllAttachedProductImages(p).length;
+                  return `
+                    <div class="bg-white rounded-2xl border border-slate-300 overflow-hidden shadow-xs flex flex-col justify-between">
+                      <div>
+                        <div class="relative h-48 bg-slate-950">
+                          <img src="${img}" alt="${p.nameEn}" class="msn-full-aspect-img" />
+                          <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-emerald-700 text-white text-[10px] font-bold">${p.origin} (${photoCount} រូប)</span>
+                          <div class="absolute top-2.5 right-2.5 flex gap-1">
+                            <button onclick="toggleWishlist('${p.id}')" class="px-2 py-1 rounded bg-white/95 text-rose-600 font-bold text-[10px]">${wished ? '♥ Saved' : '♡ Wishlist'}</button>
+                            <button onclick="toggleCompare('${p.id}')" class="px-2 py-1 rounded bg-slate-900/90 text-amber-300 font-bold text-[10px]">⇄ Compare</button>
+                          </div>
+                          <label class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-slate-900/90 hover:bg-slate-950 text-amber-300 border border-amber-400/70 font-extrabold text-[10px] cursor-pointer shadow">
+                            📷 បញ្ចូល/ប្តូររូបភាព
+                            <input type="file" accept="image/*" multiple onchange="uploadProductImageDirect('${p.id}', this.files)" class="hidden" />
+                          </label>
+                          <div class="absolute bottom-2.5 right-2.5 flex gap-1">
+                            <button onclick="openDirectShareModal('${p.id}')" class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-[10px] shadow">📤 Share TG/WA/FB</button>
+                            <button onclick="openPimEditModal('${p.id}')" class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 font-extrabold text-[10px]">Edit</button>
+                          </div>
+                        </div>
+
+                        <div class="p-4 space-y-2">
+                          <div class="flex items-center justify-between font-mono text-[10px] text-msnBlue-900 font-bold">
+                            <span>${p.sku} • ${v ? v.sku : ''}</span>
+                            <span>★ ${p.rating} (${p.reviewsCount})</span>
+                          </div>
+                          <div class="flex items-center gap-1.5">
+                            <input type="text" value="${p.nameKh}" onchange="updateProductNameInline('${p.id}', this.value)" aria-label="ឈ្មោះមុខទំនិញ" title="កែប្រែឈ្មោះមុខទំនិញផ្ទាល់" class="w-full px-2 py-1 rounded-lg border border-transparent hover:border-slate-300 focus:border-msnBlue-700 focus:bg-slate-50 font-extrabold text-sm text-slate-950" />
+                          </div>
+                          <div class="text-[11px] text-slate-600">${p.shortDesc}</div>
+
+                          <!-- Multi-Variant Selector -->
+                          <div class="pt-2 border-t border-slate-200 space-y-1">
+                            <div class="text-[10px] font-bold text-slate-700">Variants (Size • Color • Weight • Price):</div>
+                            <div class="flex flex-wrap gap-1.5">
+                              ${(p.variants || []).map(vr => `
+                                <button onclick="selectProductVariant('${p.id}','${vr.id}')" class="px-2 py-1 rounded-lg text-[10px] font-bold border ${v && v.id===vr.id?'bg-msnBlue-900 text-amber-300 border-msnBlue-900':'bg-slate-50 text-slate-800 border-slate-300'}">
+                                  ${vr.label} (${fmtUsd(vr.price)})
+                                </button>
+                              `).join('')}
+                            </div>
+                            <div class="text-[10px] font-mono text-slate-600">Warehouse: <strong>${p.warehouse}</strong> • Stock: <strong>${stock}</strong> • Barcode: <strong>${v ? v.barcode : p.barcode}</strong></div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+                        <div>
+                          <div class="text-base font-extrabold font-mono text-msnBlue-900">${fmtKhr(price)}</div>
+                          <div class="text-xs font-extrabold font-mono text-emerald-700">${fmtUsd(price)} <span class="text-[10px] font-normal text-slate-500">(Wholesale: ${fmtUsd(p.wholesalePrice)})</span></div>
+                        </div>
+                        <button onclick="addProductToCart('${p.id}')" class="px-3.5 py-2 rounded-xl bg-msnBlue-900 hover:bg-msnBlue-800 text-white font-bold">+ Add to Cart</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <!-- Shopping Cart & Smart Recommendation -->
+              <div class="xl:col-span-4 space-y-4">
+                <div class="bg-white rounded-2xl border border-slate-300 p-5 shadow-xs space-y-3">
+                  <h3 class="text-sm font-extrabold text-msnBlue-900 pb-2 border-b border-slate-200">Shopping Cart (KHR ៛ / USD $)</h3>
+                  ${state.cart.length === 0 ? `<p class="text-slate-500 py-4 text-center">មិនទាន់មានទំនិញក្នុងកន្ត្រកនៅឡើយទេ។</p>` : `
+                    <div class="divide-y divide-slate-200">
+                      ${state.cart.map(c => `
+                        <div class="py-2 flex justify-between">
+                          <div><div class="font-bold">${c.title} × ${c.qty}</div><div class="font-mono text-[10px] text-slate-500">${c.sku}</div></div>
+                          <div class="font-mono font-bold text-right"><div>${fmtKhr(c.price * c.qty)}</div><div class="text-emerald-700">${fmtUsd(c.price * c.qty)}</div></div>
+                        </div>
+                      `).join('')}
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 border font-mono font-extrabold flex justify-between">
+                      <span>Total:</span><span>${fmtKhr(cartTotalUsd)} / ${fmtUsd(cartTotalUsd)}</span>
+                    </div>
+                    <button onclick="placeMarketplaceOrder()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold">✓ Place Order & Track Shipment</button>
+                  `}
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-300 p-4 shadow-xs space-y-2">
+                  <div class="font-extrabold text-msnBlue-900">AI Smart Recommendation & Dynamic Pricing</div>
+                  <div class="p-2.5 rounded-xl bg-blue-50 border border-blue-200 text-[11px]">
+                    <strong>Bundle Offer:</strong> ទិញអង្ករ MSN Premium 10kg រួមជាមួយភេសជ្ជៈ MSN Sparkling ទទួលបានការបញ្ចុះតម្លៃ Dynamic 5% និង +50 MSN Coins!
+                  </div>
+                </div>
+              </div>
+            </div>
+          ` : state.marketSubTab === 'pim_list' ? `
+            <!-- Full PIM Product Center Table -->
+            <div class="bg-white rounded-2xl border border-slate-300 p-5 shadow-xs space-y-3">
+              <h3 class="text-sm font-extrabold text-msnBlue-900">PIM Product Center (Pricing Tiers: Cost / Wholesale / Distributor / Retail / Promo • Inventory & Logistics)</h3>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-slate-100 border-y border-slate-300 font-bold text-slate-700">
+                      <th class="p-2.5">SKU / GS1 Barcode</th>
+                      <th class="p-2.5">Product & Brand</th>
+                      <th class="p-2.5">5-Tier Pricing (USD)</th>
+                      <th class="p-2.5">Stock / Min / Reorder</th>
+                      <th class="p-2.5">Logistics</th>
+                      <th class="p-2.5 text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200">
+                    ${state.products.map(p => `
+                      <tr>
+                        <td class="p-2.5 font-mono"><div class="font-bold text-msnBlue-900">${p.sku}</div><div class="text-[10px] text-slate-500">${p.barcode}</div></td>
+                        <td class="p-2.5"><div class="font-bold">${p.nameKh}</div><div class="text-[10px] text-slate-500">${p.brand} • ${p.category}</div></td>
+                        <td class="p-2.5 font-mono text-[11px]">Cost: ${fmtUsd(p.costPrice)} | Whs: ${fmtUsd(p.wholesalePrice)} | Dist: ${fmtUsd(p.distributorPrice)} | <strong>Ret: ${fmtUsd(p.retailPrice)}</strong></td>
+                        <td class="p-2.5 font-mono">${p.currentStock} / Min ${p.minStock} / Reorder ${p.reorderLevel} (${p.warehouse})</td>
+                        <td class="p-2.5 font-mono text-[11px]">${p.weight} • ${p.dimensions}</td>
+                        <td class="p-2.5 text-right space-x-1">
+                          <button onclick="openDirectShareModal('${p.id}')" class="px-2.5 py-1 rounded-lg bg-sky-600 text-white font-extrabold">Share</button>
+                          <button onclick="openPimEditModal('${p.id}')" class="px-3 py-1 rounded-lg bg-amber-500 text-slate-950 font-extrabold">Edit PIM</button>
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ` : state.marketSubTab === 'pim_add' ? `
+            <!-- Add New PIM Product & Image Upload Form -->
+            <form onsubmit="submitNewPimProduct(event)" class="bg-white rounded-2xl border border-slate-300 p-5 shadow-xs space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200">
+                <div>
+                  <span class="font-mono font-bold text-amber-800 text-[10px]">PRIORITY 1 • PRODUCT INFORMATION MANAGEMENT (PIM)</span>
+                  <h3 class="text-sm font-extrabold text-msnBlue-900">បន្ថែមផលិតផល PIM ថ្មី និងបញ្ចូលរូបភាពទំនិញ (Add PIM Product & Gallery Images)</h3>
+                </div>
+                <span class="px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-900 font-bold text-[10px]">GS1 • 5-Tier Pricing • 100% Full Aspect</span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+                <div>
+                  <label class="block font-bold mb-1">ឈ្មោះផលិតផល (ខ្មែរ) *</label>
+                  <input id="newPimKh" type="text" required placeholder="ឧ. កាហ្វេមណ្ឌលគិរី MSN" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+                </div>
+                <div>
+                  <label class="block font-bold mb-1">Product Name (English) *</label>
+                  <input id="newPimEn" type="text" required placeholder="e.g. Mondulkiri Specialty Coffee" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+                </div>
+                <div>
+                  <label class="block font-bold mb-1">ម៉ាកយីហោ (Brand) *</label>
+                  <input id="newPimBrand" type="text" required value="MOHASERI NETWORK" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+                </div>
+                <div>
+                  <label class="block font-bold mb-1">ក្រុមហ៊ុនផលិត (Manufacturer) *</label>
+                  <input id="newPimMfg" type="text" required value="MSN Certified Producer" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <div>
+                  <label class="block font-bold mb-1">Cost Price ($)</label>
+                  <input id="newPimCost" type="number" step="0.01" value="6.00" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-mono" />
+                </div>
+                <div>
+                  <label class="block font-bold mb-1">Wholesale Price ($)</label>
+                  <input id="newPimWhs" type="number" step="0.01" value="8.00" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-mono" />
+                </div>
+                <div>
+                  <label class="block font-bold mb-1">Distributor Price ($)</label>
+                  <input id="newPimDist" type="number" step="0.01" value="9.50" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-mono" />
+                </div>
+                <div>
+                  <label class="block font-bold mb-1">Retail Price ($) *</label>
+                  <input id="newPimRet" type="number" step="0.01" required value="12.00" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-mono font-bold" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <div>
+                  <label class="block font-bold mb-1">Current Stock</label>
+                  <input id="newPimStock" type="number" value="250" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-mono" />
+                </div>
+                <div>
+                  <label class="block font-bold mb-1">Weight / Volume</label>
+                  <input id="newPimWeight" type="text" value="500g" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-mono" />
+                </div>
+                <div>
+                  <label class="block font-bold mb-1">Dimensions</label>
+                  <input id="newPimDim" type="text" value="22×14×8 cm" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-mono" />
+                </div>
+                <div>
+                  <label class="block font-bold mb-1">Warehouse</label>
+                  <input id="newPimWh" type="text" value="WH-PNP-01" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-mono" />
+                </div>
+              </div>
+
+              <!-- Multi-Image Upload Box -->
+              <div class="p-4 rounded-2xl bg-slate-50 border-2 border-dashed border-msnBlue-700 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <div class="font-extrabold text-msnBlue-900">បញ្ចូលរូបភាពផលិតផល (Upload Product & Gallery Images — 100% Full Aspect)</div>
+                    <div class="text-[11px] text-slate-600">អាចជ្រើសរើសរូបភាពច្រើនសន្លឹក (រហូតដល់ ៦ រូប) ពីកុំព្យូទ័រ ឬទូរសព្ទ ដោយរក្សាខ្នាតដើម 100% ។</div>
+                  </div>
+                  <label class="px-4 py-2 rounded-xl bg-msnBlue-900 hover:bg-msnBlue-800 text-white font-extrabold cursor-pointer shadow">
+                    📷 ជ្រើសរើសរូបភាពទំនិញ
+                    <input id="newPimFiles" type="file" accept="image/*" multiple onchange="previewNewProductImages(this.files)" class="hidden" />
+                  </label>
+                </div>
+                <div id="newPimImgPreview" class="grid grid-cols-2 sm:grid-cols-6 gap-2.5"></div>
+              </div>
+
+              <div class="flex justify-end gap-2 pt-2">
+                <button type="button" onclick="state.marketSubTab='pim_list';renderView()" class="px-4 py-2 rounded-xl border border-slate-300 font-bold text-slate-700">Cancel</button>
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow">✓ រក្សាទុកផលិតផល PIM</button>
+              </div>
+            </form>
+          ` : state.marketSubTab === 'compare' ? `
+            <!-- Product Comparison & Wishlist -->
+            <div class="bg-white rounded-2xl border border-slate-300 p-5 shadow-xs space-y-4">
+              <h3 class="text-sm font-extrabold text-msnBlue-900">Product Comparison & Wishlist</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                ${state.products.filter(p => state.compareList.includes(p.id)).map(p => {
+                  const v = getActiveVariant(p);
+                  const img = (v && v.img) || makeProductSvg(p.nameEn);
+                  return `
+                    <div class="p-4 rounded-2xl border border-slate-300 bg-slate-50 space-y-2">
+                      <div class="h-40 bg-slate-950 rounded-xl overflow-hidden">
+                        <img src="${img}" alt="${p.nameEn}" class="msn-full-aspect-img" />
+                      </div>
+                      <div class="font-extrabold text-sm text-msnBlue-900">${p.nameKh} (${p.nameEn})</div>
+                      <div class="grid grid-cols-2 gap-1 font-mono text-[11px]">
+                        <div><strong>Retail:</strong> ${fmtUsd(p.retailPrice)} (${fmtKhr(p.retailPrice)})</div>
+                        <div><strong>Wholesale:</strong> ${fmtUsd(p.wholesalePrice)}</div>
+                        <div><strong>Weight:</strong> ${p.weight}</div>
+                        <div><strong>Stock:</strong> ${p.currentStock} (${p.warehouse})</div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          ` : `
+            <!-- Order Tracking -->
+            <div class="bg-white rounded-2xl border border-slate-300 p-5 shadow-xs space-y-3">
+              <h3 class="text-sm font-extrabold text-msnBlue-900">Buyer Order Tracking & Fulfillment Status</h3>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-slate-100 border-y border-slate-300 font-bold text-slate-700">
+                      <th class="p-2.5">Order ID</th>
+                      <th class="p-2.5">Date</th>
+                      <th class="p-2.5">Item & Variant</th>
+                      <th class="p-2.5">Total</th>
+                      <th class="p-2.5">Tracking Code & Status</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200">
+                    ${state.orders.map(o => `
+                      <tr>
+                        <td class="p-2.5 font-mono font-bold text-msnBlue-900">${o.orderId}</td>
+                        <td class="p-2.5 font-mono">${o.date}</td>
+                        <td class="p-2.5 font-bold">${o.item}</td>
+                        <td class="p-2.5 font-mono font-bold text-emerald-700">${fmtUsd(o.totalUsd)} (${fmtKhr(o.totalUsd)})</td>
+                        <td class="p-2.5 font-mono text-xs"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-bold">${o.trackingCode} • ${o.status}</span></td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function syncQuickPriceFromUsd(usdVal) {
+      const khrEl = document.getElementById('quickProdPriceKhr');
+      const usd = parseFloat(usdVal);
+      if (khrEl && !Number.isNaN(usd)) {
+        khrEl.value = Math.round(usd * state.fxRate);
+      }
+    }
+
+    function syncQuickPriceFromKhr(khrVal) {
+      const usdEl = document.getElementById('quickProdPriceUsd');
+      const khr = parseFloat(khrVal);
+      if (usdEl && !Number.isNaN(khr)) {
+        usdEl.value = (khr / state.fxRate).toFixed(2);
+      }
+    }
+
+    async function previewQuickProductImages(fileList) {
+      const files = Array.from(fileList || []).filter(f => f.type && f.type.startsWith('image/'));
+      if (!files.length) return;
+      state.pendingQuickProductImages = [];
+      for (const f of files.slice(0, 6)) {
+        state.pendingQuickProductImages.push(await compressAndPrepareProductImage(f));
+      }
+      const box = document.getElementById('quickProdImgPreview');
+      if (box) {
+        box.innerHTML = state.pendingQuickProductImages.map((src, idx) => `
+          <div class="relative w-20 h-20 rounded-xl overflow-hidden border-2 ${idx === 0 ? 'border-amber-500' : 'border-slate-300'} bg-slate-950">
+            <img src="${src}" alt="Quick Photo ${idx + 1}" class="msn-full-aspect-img" />
+            <span class="absolute top-1 left-1 px-1 py-0.5 rounded bg-slate-900/90 text-amber-300 font-mono text-[9px] font-bold">${idx === 0 ? 'MAIN' : '#' + (idx + 1)}</span>
+          </div>
+        `).join('');
+      }
+      notify('បានជ្រើសរើសរូបភាពមុខទំនិញ!', `បានត្រៀមរូបភាព ${state.pendingQuickProductImages.length} សន្លឹក។`);
+    }
+
+    function submitQuickProductBox(e) {
+      e.preventDefault();
+      const nameKh = document.getElementById('quickProdNameKh').value.trim();
+      const nameEn = document.getElementById('quickProdNameEn').value.trim();
+      const usdInput = parseFloat(document.getElementById('quickProdPriceUsd').value);
+      const khrInput = parseFloat(document.getElementById('quickProdPriceKhr').value);
+      const priceUsd = !Number.isNaN(usdInput) && usdInput > 0
+        ? usdInput
+        : (!Number.isNaN(khrInput) && khrInput > 0 ? khrInput / state.fxRate : 10.00);
+      const unitLabel = (document.getElementById('quickProdUnit').value || 'កញ្ចប់ (Pack)').trim();
+      const weightLabel = (document.getElementById('quickProdWeight').value || '1kg').trim();
+      const sizeLabel = (document.getElementById('quickProdSize').value || 'Standard').trim();
+      if (!nameKh || !nameEn) return;
+
+      const idx = state.products.length + 1;
+      const sku = `MSN-QCK-${String(idx).padStart(6, '0')}`;
+      const barcode = `8847001009${String(idx).padStart(3, '0')}`;
+      const imgs = (state.pendingQuickProductImages && state.pendingQuickProductImages.length)
+        ? [...state.pendingQuickProductImages]
+        : [makeProductSvg(`${nameEn} (${weightLabel})`, '#0A2540', '#0f766e', `${unitLabel} • ${weightLabel} • ${fmtUsd(priceUsd)}`)];
+
+      const newProd = {
+        id: `PIM-${String(idx).padStart(3, '0')}`,
+        sku,
+        barcode,
+        nameKh,
+        nameEn,
+        brand: 'MOHASERI NETWORK',
+        manufacturer: 'MSN Verified Supplier',
+        origin: 'កម្ពុជា (Cambodia)',
+        category: 'General & Verified',
+        subcategory: unitLabel,
+        shortDesc: `${nameKh} — ខ្នាត: ${unitLabel} • ទម្ងន់: ${weightLabel} • ទំហំ: ${sizeLabel} • តម្លៃ: ${fmtKhr(priceUsd)} (${fmtUsd(priceUsd)}) ។`,
+        fullDesc: `${nameEn} (${nameKh}) — Unit: ${unitLabel}, Weight: ${weightLabel}, Dimensions/Size: ${sizeLabel}, Price: ${fmtUsd(priceUsd)} / ${fmtKhr(priceUsd)}.`,
+        features: `Unit: ${unitLabel} • Weight: ${weightLabel} • Size: ${sizeLabel} • Dual Currency (KHR/USD)`,
+        specs: `Unit: ${unitLabel}, Weight: ${weightLabel}, Size/Dimensions: ${sizeLabel}, GS1 Verified`,
+        usage: 'ប្រើប្រាស់តាមសេចក្តីណែនាំរបស់អ្នកផលិត',
+        certifications: ['GS1 Verified', 'MSN Quality'],
+        approvalStatus: 'Approved',
+        costPrice: Math.round(priceUsd * 0.7 * 100) / 100,
+        wholesalePrice: Math.round(priceUsd * 0.85 * 100) / 100,
+        distributorPrice: Math.round(priceUsd * 0.92 * 100) / 100,
+        retailPrice: priceUsd,
+        promoPrice: priceUsd,
+        currentStock: 100,
+        minStock: 20,
+        reorderLevel: 35,
+        warehouse: 'WH-PNP-01',
+        weight: weightLabel,
+        dimensions: sizeLabel,
+        shippingClass: 'Standard',
+        rating: 5.0,
+        reviewsCount: 1,
+        views: 1,
+        selectedVariantId: `V-${idx}-1`,
+        galleryImages: imgs,
+        variants: [
+          { id: `V-${idx}-1`, sku: `${sku}-V1`, label: `${unitLabel} • ${weightLabel} • ${sizeLabel}`, size: sizeLabel, color: unitLabel, weight: weightLabel, price: priceUsd, stock: 100, barcode, img: imgs[0] }
+        ],
+        reviews: []
+      };
+
+      state.products.unshift(newProd);
+      state.pendingQuickProductImages = [];
+      saveProductsToLocalStorage();
+      logAudit('QUICK_PRODUCT_ADDED', `${sku} (${nameKh} | ${unitLabel} | ${weightLabel} | ${sizeLabel} | ${fmtKhr(priceUsd)} / ${fmtUsd(priceUsd)})`);
+      notify('បញ្ចូលមុខទំនិញជោគជ័យ!', `${nameKh} (${weightLabel}, ${sizeLabel}) — ${fmtKhr(priceUsd)} / ${fmtUsd(priceUsd)}។`);
+      renderView();
+    }
+
+    function updateProductNameInline(pid, newName) {
+      const p = state.products.find(x => x.id === pid);
+      const trimmed = (newName || '').trim();
+      if (!p || !trimmed || p.nameKh === trimmed) return;
+      p.nameKh = trimmed;
+      saveProductsToLocalStorage();
+      logAudit('PRODUCT_NAME_UPDATED', `${pid} -> ${trimmed}`);
+      notify('បានកែប្រែឈ្មោះមុខទំនិញ!', `ឈ្មោះថ្មី៖ ${trimmed}`);
+    }
+
+    function selectProductVariant(pid, vid) {
+      const p = state.products.find(x => x.id === pid);
+      if (p) { p.selectedVariantId = vid; renderView(); }
+    }
+
+    function toggleWishlist(pid) {
+      const idx = state.wishlist.indexOf(pid);
+      if (idx >= 0) state.wishlist.splice(idx, 1); else state.wishlist.push(pid);
+      renderView();
+    }
+
+    function toggleCompare(pid) {
+      const idx = state.compareList.indexOf(pid);
+      if (idx >= 0 && state.compareList.length > 1) state.compareList.splice(idx, 1);
+      else if (!state.compareList.includes(pid)) {
+        if (state.compareList.length >= 2) state.compareList.shift();
+        state.compareList.push(pid);
+      }
+      renderView();
+    }
+
+    function addProductToCart(pid) {
+      const p = state.products.find(x => x.id === pid);
+      if (!p) return;
+      const v = getActiveVariant(p);
+      const sku = v ? v.sku : p.sku;
+      const price = v ? v.price : p.retailPrice;
+      const title = `${p.nameKh} [${v ? v.label : 'Standard'}]`;
+      const existing = state.cart.find(i => i.sku === sku);
+      if (existing) existing.qty += 1;
+      else state.cart.push({ sku, title, price, qty: 1 });
+      const badge = document.getElementById('navCartBadge');
+      if (badge) badge.textContent = state.cart.reduce((s, i) => s + i.qty, 0);
+      notify('បានបន្ថែមចូលកន្ត្រក!', `${title} — ${fmtUsd(price)}`);
+      renderView();
+    }
+
+    function placeMarketplaceOrder() {
+      const totalUsd = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const summary = state.cart.map(i => `${i.title} ×${i.qty}`).join(', ');
+      const orderId = `ORD-2027-${Math.floor(1000 + Math.random() * 9000)}`;
+      state.orders.unshift({ orderId, date: new Date().toISOString().slice(0, 10), item: summary, totalUsd, status: 'Processing & Dispatching', trackingCode: `TRK-KH-${Math.floor(10000 + Math.random() * 89999)}` });
+      const earnedCoins = Math.round(totalUsd * 1.5 * 100) / 100;
+      state.wallet.msnCoins = Math.round((state.wallet.msnCoins + earnedCoins) * 100) / 100;
+      state.wallet.ledger.unshift({ txId: `TX-${Math.floor(1000 + Math.random() * 9000)}`, time: 'Just Now', bucket: 'MSN Coins', desc: `Order Reward (${orderId})`, amount: `+${earnedCoins} Coins`, status: 'Settled' });
+      state.cart = [];
+      const badge = document.getElementById('navCartBadge');
+      if (badge) badge.textContent = '0';
+      document.getElementById('sbCoins').textContent = state.wallet.msnCoins.toLocaleString();
+      logAudit('ORDER_PLACED', `${orderId} (${fmtUsd(totalUsd)})`);
+      notify('បញ្ជាទិញជោគជ័យ!', `${orderId} — ទទួលបាន +${earnedCoins} MSN Coins!`);
+      state.marketSubTab = 'orders';
+      renderView();
+    }
+
+    function submitNewPimProduct(e) {
+      e.preventDefault();
+      const idx = state.products.length + 1;
+      const nameKh = document.getElementById('newPimKh').value.trim();
+      const nameEn = document.getElementById('newPimEn').value.trim();
+      const brand = document.getElementById('newPimBrand').value.trim();
+      const mfg = document.getElementById('newPimMfg').value.trim();
+      const costPrice = parseFloat(document.getElementById('newPimCost').value) || 5;
+      const wholesalePrice = parseFloat(document.getElementById('newPimWhs').value) || 7;
+      const distributorPrice = parseFloat(document.getElementById('newPimDist').value) || 8;
+      const retailPrice = parseFloat(document.getElementById('newPimRet').value) || 10;
+      const stock = parseInt(document.getElementById('newPimStock').value, 10) || 100;
+      const weight = document.getElementById('newPimWeight').value.trim() || '1kg';
+      const dimensions = document.getElementById('newPimDim').value.trim() || '20×15×10 cm';
+      const warehouse = document.getElementById('newPimWh').value.trim() || 'WH-PNP-01';
+      const sku = `MSN-PIM-00000${idx}`;
+      const barcode = `88470010080${idx}4`;
+      const uploadedImgs = (state.pendingNewProductImages && state.pendingNewProductImages.length)
+        ? [...state.pendingNewProductImages]
+        : [makeProductSvg(nameEn, '#0A2540', '#1A4E82', sku)];
+
+      state.products.unshift({
+        id: `PIM-00${idx}`, sku, barcode, nameKh, nameEn, brand, manufacturer: mfg,
+        origin: 'កម្ពុជា (Cambodia)', category: 'Enterprise PIM', subcategory: 'Verified Catalog',
+        shortDesc: `${nameKh} (${brand}) — ${weight} • ${dimensions}`, fullDesc: `${nameEn} manufactured by ${mfg}.`,
+        features: 'GS1 Verified • Multi-Variant Ready', specs: `Weight: ${weight}, Dim: ${dimensions}`, usage: 'Follow standard instructions',
+        certifications: ['GS1 Verified', 'ISO 9001'], approvalStatus: 'Approved',
+        costPrice, wholesalePrice, distributorPrice, retailPrice, promoPrice: retailPrice,
+        currentStock: stock, minStock: 20, reorderLevel: 40, warehouse, weight, dimensions, shippingClass: 'Standard',
+        rating: 5.0, reviewsCount: 1, views: 1, selectedVariantId: `V-NEW-${idx}`,
+        galleryImages: uploadedImgs,
+        variants: [{ id: `V-NEW-${idx}`, sku: `${sku}-STD`, label: `Standard • ${weight}`, size: 'Standard', color: 'Default', weight, price: retailPrice, stock, barcode, img: uploadedImgs[0] }],
+        reviews: []
+      });
+      state.pendingNewProductImages = [];
+      saveProductsToLocalStorage();
+      logAudit('PIM_PRODUCT_ADDED', `${sku} (${nameKh})`);
+      notify('បន្ថែមផលិតផល PIM ជោគជ័យ!', `${nameKh} (${sku}) ត្រូវបានរក្សាទុកក្នុង PIM Catalog និង Marketplace។`);
+      state.marketSubTab = 'shop';
+      renderView();
+    }
+
+    function openPimEditModal(pid) {
+      const p = state.products.find(x => x.id === pid);
+      if (!p) return;
+      const v0 = getActiveVariant(p);
+      const modal = document.getElementById('pimEditModal');
+      document.getElementById('pimModalTitle').textContent = `PIM Editor — ${p.sku} (${p.nameKh})`;
+      document.getElementById('pimModalBody').innerHTML = `
+        <div class="space-y-4">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-300 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-extrabold text-msnBlue-900">រូបភាពទំនិញ និង Variant (Product & Variant Media — 100% Full Aspect)</div>
+              <label class="px-3 py-1.5 rounded-xl bg-msnBlue-900 hover:bg-msnBlue-800 text-white font-bold cursor-pointer">
+                📷 បញ្ចូល/ប្តូររូបភាព
+                <input type="file" accept="image/*" multiple onchange="uploadProductImageDirect('${p.id}', this.files)" class="hidden" />
+              </label>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              ${(p.variants || []).map(vr => `
+                <div class="p-2 rounded-xl bg-white border border-slate-200 space-y-1.5">
+                  <div class="h-24 bg-slate-950 rounded-lg overflow-hidden">
+                    <img src="${vr.img || makeProductSvg(vr.label)}" alt="${vr.label}" class="msn-full-aspect-img" />
+                  </div>
+                  <div class="font-bold text-[11px] truncate">${vr.label}</div>
+                  <label class="block text-center py-1 rounded bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 font-bold text-[10px] cursor-pointer">
+                    ប្តូររូប Variant
+                    <input type="file" accept="image/*" onchange="uploadProductImageDirect('${p.id}', this.files, '${vr.id}')" class="hidden" />
+                  </label>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div><label class="block font-bold mb-1">ឈ្មោះផលិតផល (ខ្មែរ)</label><input id="edPimNameKh" type="text" value="${p.nameKh}" class="w-full px-3 py-2 border rounded-xl font-bold" /></div>
+            <div><label class="block font-bold mb-1">Retail Price ($)</label><input id="edPimRetail" type="number" step="0.01" value="${p.retailPrice}" class="w-full px-3 py-2 border rounded-xl font-mono font-bold" /></div>
+            <div><label class="block font-bold mb-1">Active Variant Stock</label><input id="edPimStock" type="number" value="${v0 ? v0.stock : p.currentStock}" class="w-full px-3 py-2 border rounded-xl font-mono font-bold" /></div>
+          </div>
+          <div class="flex justify-end gap-2">
+            <button onclick="closePimModal()" class="px-4 py-2 rounded-xl border font-bold">បិទ</button>
+            <button onclick="savePimModal('${p.id}')" class="px-5 py-2 rounded-xl bg-emerald-600 text-white font-extrabold">✓ រក្សាទុកការកែប្រែ</button>
+          </div>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function savePimModal(pid) {
+      const p = state.products.find(x => x.id === pid);
+      if (!p) return;
+      const updatedName = document.getElementById('edPimNameKh').value.trim();
+      const ret = parseFloat(document.getElementById('edPimRetail').value) || p.retailPrice;
+      const st = parseInt(document.getElementById('edPimStock').value, 10) || p.currentStock;
+      if (updatedName) p.nameKh = updatedName;
+      p.retailPrice = ret;
+      const v0 = getActiveVariant(p);
+      if (v0) { v0.price = ret; v0.stock = st; }
+      p.currentStock = st;
+      closePimModal();
+      saveProductsToLocalStorage();
+      logAudit('PIM_PRODUCT_UPDATED', `${pid} (${p.nameKh} | $${ret} | Stock:${st})`);
+      notify('បានរក្សាទុក PIM!', `ធ្វើបច្ចុប្បន្នភាព ${p.nameKh} (${fmtUsd(ret)}) រួចរាល់។`);
+      renderView();
+    }
+
+    function closePimModal() {
+      const modal = document.getElementById('pimEditModal');
+      if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+    }
+
+    function exportPimCsv() {
+      const rows = ['SKU,Barcode,NameKh,NameEn,WholesaleUSD,RetailUSD,Stock,Warehouse'];
+      state.products.forEach(p => rows.push(`"${p.sku}","${p.barcode}","${p.nameKh}","${p.nameEn}",${p.wholesalePrice},${p.retailPrice},${p.currentStock},"${p.warehouse}"`));
+      const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'MSN_PIM_Catalog.csv'; a.click();
+      URL.revokeObjectURL(url);
+      notify('ទាញយក CSV រួចរាល់!', 'MSN_PIM_Catalog.csv');
+    }
+
+    // =========================================================================
+    // 8. MODULE 5: SEPARATED WALLET & DIGITAL VALUE LEDGER
+    // =========================================================================
+    function renderWalletSystem() {
+      const w = state.wallet;
+      const buckets = [
+        { label: 'Wallet Balance', val: fmtUsd(w.walletBalanceUsd), sub: fmtKhr(w.walletBalanceUsd), tone: 'bg-blue-50 border-blue-200 text-msnBlue-900' },
+        { label: 'Reward Points', val: `${Number(w.rewardPoints || 0).toLocaleString()} Pts`, sub: 'Loyalty & Activity Points', tone: 'bg-indigo-50 border-indigo-200 text-indigo-900' },
+        { label: 'MSN Coins', val: `${Number(w.msnCoins || 0).toLocaleString()} Coins`, sub: 'Ecosystem Digital Value', tone: 'bg-amber-50 border-amber-300 text-amber-950' },
+        { label: 'Savings Records', val: fmtUsd(w.savingsBalanceUsd), sub: fmtKhr(w.savingsBalanceUsd), tone: 'bg-emerald-50 border-emerald-200 text-emerald-900' },
+        { label: 'Contribution Records', val: fmtUsd(w.contributionBalanceUsd), sub: fmtKhr(w.contributionBalanceUsd), tone: 'bg-purple-50 border-purple-200 text-purple-900' }
+      ];
+
+      return `
+        <div class="space-y-6 text-xs">
+          <div class="bg-msnBlue-900 text-white rounded-2xl p-5 shadow flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="font-mono text-amber-400 font-bold text-[11px]">PRIORITY 5 • SEPARATED WALLET & DIGITAL VALUE LEDGER</div>
+              <h2 class="text-base sm:text-lg font-extrabold">ប្រព័ន្ធកាបូបប្រាក់ និងកំណត់ត្រាតម្លៃឌីជីថល (បែងចែកដាច់ដោយឡែក)</h2>
+            </div>
+            <button onclick="recordSampleWalletDeposit()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold">+ Record Savings / Contribution</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+            ${buckets.map(b => `
+              <div class="rounded-2xl border p-4 shadow-xs ${b.tone}">
+                <div class="text-[10px] font-mono font-bold uppercase opacity-80">${b.label}</div>
+                <div class="text-lg font-extrabold font-mono mt-1">${b.val}</div>
+                <div class="text-[11px] font-semibold mt-0.5">${b.sub}</div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-300 p-5 shadow-xs space-y-3">
+            <h3 class="text-sm font-extrabold text-msnBlue-900">Transaction History, Statements & Audit Trail</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-100 border-y border-slate-300 font-bold text-slate-700">
+                    <th class="p-2.5">TX ID</th>
+                    <th class="p-2.5">Time</th>
+                    <th class="p-2.5">Bucket</th>
+                    <th class="p-2.5">Description</th>
+                    <th class="p-2.5 text-right">Amount</th>
+                    <th class="p-2.5 text-right">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  ${(w.ledger || []).map(tx => `
+                    <tr>
+                      <td class="p-2.5 font-mono font-bold text-msnBlue-900">${tx.txId}</td>
+                      <td class="p-2.5 font-mono text-slate-600">${tx.time}</td>
+                      <td class="p-2.5 font-bold">${tx.bucket}</td>
+                      <td class="p-2.5">${tx.desc}</td>
+                      <td class="p-2.5 text-right font-mono font-extrabold text-emerald-700">${tx.amount}</td>
+                      <td class="p-2.5 text-right"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-bold text-[10px]">${tx.status}</span></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function recordSampleWalletDeposit() {
+      state.wallet.savingsBalanceUsd = Math.round((state.wallet.savingsBalanceUsd + 100) * 100) / 100;
+      state.wallet.ledger.unshift({
+        txId: `TX-${Math.floor(1000 + Math.random() * 9000)}`,
+        time: 'Just Now',
+        bucket: 'Savings Records',
+        desc: 'Scheduled Enterprise Savings Contribution',
+        amount: '+$100.00',
+        status: 'Settled'
+      });
+      logAudit('WALLET_SAVINGS_DEPOSIT', '+$100.00');
+      notify('បានកត់ត្រា Savings!', 'បន្ថែម +$100.00 ចូលក្នុង Savings Records រួចរាល់។');
+      renderView();
+    }
+
+    // =========================================================================
+    // 9. MODULE 6: ENTERPRISE ERP SYSTEM
+    // =========================================================================
+    function renderEnterpriseErp() {
+      const erp = state.erp;
+      const tabs = [
+        { id: 'finance', label: 'Financial (GL • AP • AR • Assets • Budget)' },
+        { id: 'procurement', label: 'Procurement (PR • PO • Vendors)' },
+        { id: 'inventory', label: 'Inventory (Warehouses • Movements • Transfers)' },
+        { id: 'hr', label: 'HR (Employees • Payroll • KPI)' }
+      ];
+
+      return `
+        <div class="space-y-6 text-xs">
+          <div class="bg-white rounded-2xl border border-slate-300 p-4 shadow-xs flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="font-mono font-bold text-teal-800 text-[10px]">PRIORITY 7 • ENTERPRISE ERP LAYER</span>
+              <h2 class="text-base font-extrabold text-msnBlue-900">ប្រព័ន្ធគ្រប់គ្រងធនធានសហគ្រាស (MSN Enterprise ERP)</h2>
+            </div>
+            <div class="flex flex-wrap gap-1.5 font-bold">
+              ${tabs.map(t => `
+                <button onclick="state.erpSubTab='${t.id}';renderView()" class="px-3 py-1.5 rounded-xl ${state.erpSubTab===t.id?'bg-msnBlue-900 text-white':'bg-slate-100 text-slate-800'}">${t.label}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-300 p-5 shadow-xs">
+            ${state.erpSubTab === 'finance' ? `
+              <h3 class="text-sm font-extrabold text-msnBlue-900 mb-3">General Ledger, AP, AR, Fixed Assets & Budget</h3>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead><tr class="bg-slate-100 border-y border-slate-300 font-bold"><th class="p-2.5">Account</th><th class="p-2.5">Account Name</th><th class="p-2.5 text-right">Debit (USD)</th><th class="p-2.5 text-right">Credit (USD)</th></tr></thead>
+                  <tbody class="divide-y divide-slate-200 font-mono">
+                    ${erp.gl.map(r => `<tr><td class="p-2.5 font-bold">${r.acc}</td><td class="p-2.5 font-sans font-bold">${r.name}</td><td class="p-2.5 text-right">${r.debit ? fmtUsd(r.debit) : '-'}</td><td class="p-2.5 text-right">${r.credit ? fmtUsd(r.credit) : '-'}</td></tr>`).join('')}
+                  </tbody>
+                </table>
+              </div>
+            ` : state.erpSubTab === 'procurement' ? `
+              <h3 class="text-sm font-extrabold text-msnBlue-900 mb-3">Purchase Requests, Purchase Orders & Vendor Management</h3>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead><tr class="bg-slate-100 border-y border-slate-300 font-bold"><th class="p-2.5">PR / PO</th><th class="p-2.5">Vendor</th><th class="p-2.5">Item</th><th class="p-2.5 text-right">Amount</th><th class="p-2.5 text-right">Status</th></tr></thead>
+                  <tbody class="divide-y divide-slate-200">
+                    ${erp.procurement.map(p => `<tr><td class="p-2.5 font-mono font-bold">${p.pr} / ${p.po}</td><td class="p-2.5 font-bold">${p.vendor}</td><td class="p-2.5">${p.item}</td><td class="p-2.5 text-right font-mono font-bold">${fmtUsd(p.amount)}</td><td class="p-2.5 text-right"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-bold text-[10px]">${p.status}</span></td></tr>`).join('')}
+                  </tbody>
+                </table>
+              </div>
+            ` : state.erpSubTab === 'inventory' ? `
+              <h3 class="text-sm font-extrabold text-msnBlue-900 mb-3">Warehouses, Stock Movements, Transfers & Reconciliation</h3>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead><tr class="bg-slate-100 border-y border-slate-300 font-bold"><th class="p-2.5">Warehouse</th><th class="p-2.5">SKU</th><th class="p-2.5 text-right">Qty</th><th class="p-2.5">Movement</th><th class="p-2.5 text-right">Status</th></tr></thead>
+                  <tbody class="divide-y divide-slate-200">
+                    ${erp.inventory.map(inv => `<tr><td class="p-2.5 font-bold">${inv.wh}</td><td class="p-2.5 font-mono">${inv.sku}</td><td class="p-2.5 text-right font-mono font-bold">${inv.qty}</td><td class="p-2.5 font-mono">${inv.movement}</td><td class="p-2.5 text-right"><span class="px-2 py-0.5 rounded bg-blue-100 text-msnBlue-900 font-bold text-[10px]">${inv.status}</span></td></tr>`).join('')}
+                  </tbody>
+                </table>
+              </div>
+            ` : `
+              <h3 class="text-sm font-extrabold text-msnBlue-900 mb-3">Human Resources — Employee Records, Payroll & Performance</h3>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead><tr class="bg-slate-100 border-y border-slate-300 font-bold"><th class="p-2.5">EMP ID</th><th class="p-2.5">Name</th><th class="p-2.5">Role</th><th class="p-2.5 text-right">Salary</th><th class="p-2.5 text-right">KPI / Payroll</th></tr></thead>
+                  <tbody class="divide-y divide-slate-200">
+                    ${erp.hr.map(h => `<tr><td class="p-2.5 font-mono font-bold">${h.empId}</td><td class="p-2.5 font-bold">${h.name}</td><td class="p-2.5">${h.role}</td><td class="p-2.5 text-right font-mono">${fmtUsd(h.salaryUsd)}</td><td class="p-2.5 text-right font-mono text-emerald-700 font-bold">${h.kpi} • ${h.payroll}</td></tr>`).join('')}
+                  </tbody>
+                </table>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 10. MODULE 7: NATIONAL ANALYTICS & PROVINCIAL RANKINGS
+    // =========================================================================
+    function renderNationalAnalytics() {
+      return `
+        <div class="space-y-6 text-xs">
+          <div class="bg-white rounded-2xl border border-slate-300 p-5 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="font-mono font-bold text-cyan-800 text-[10px]">PRIORITY 8 & 9 • NATIONAL ANALYTICS & GEOGRAPHIC INTELLIGENCE</span>
+                <h2 class="text-base font-extrabold text-msnBlue-900">ការវិភាគទិន្នន័យជាតិ និងចំណាត់ថ្នាក់តាមខេត្ត (Cambodia • ASEAN • Global)</h2>
+              </div>
+              <span class="px-2.5 py-0.5 rounded bg-msnBlue-900 text-amber-300 font-mono font-bold text-[10px]">MULTI-TENANT: ${state.tenant}</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-100 border-y border-slate-300 font-bold text-slate-700">
+                    <th class="p-2.5">Rank</th>
+                    <th class="p-2.5">Province</th>
+                    <th class="p-2.5">Districts</th>
+                    <th class="p-2.5 text-right">Members</th>
+                    <th class="p-2.5 text-right">Businesses</th>
+                    <th class="p-2.5 text-right">Suppliers</th>
+                    <th class="p-2.5 text-right">Market Volume</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  ${PROVINCES_DATA.map((p, i) => `
+                    <tr>
+                      <td class="p-2.5 font-mono font-extrabold text-amber-700">#${i + 1}</td>
+                      <td class="p-2.5 font-bold text-msnBlue-900">${p.kh} (${p.en})</td>
+                      <td class="p-2.5 text-slate-600">${p.districts.join(', ')}</td>
+                      <td class="p-2.5 text-right font-mono">${p.members.toLocaleString()}</td>
+                      <td class="p-2.5 text-right font-mono font-bold">${p.businesses.toLocaleString()}</td>
+                      <td class="p-2.5 text-right font-mono">${p.suppliers.toLocaleString()}</td>
+                      <td class="p-2.5 text-right font-mono font-extrabold text-emerald-700">${fmtUsd(p.volumeUsd)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 11. MODULE 8: MSN AI COPILOT ASSISTANT
+    // =========================================================================
+    function renderAiCopilot() {
+      const capabilities = [
+        'Product Search', 'Business Matching', 'Supplier Recommendation', 'Market Insights',
+        'Member Support', 'Knowledge Base Assistant', 'Document Assistant', 'Analytics Assistant'
+      ];
+
+      return `
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 text-xs">
+          <div class="xl:col-span-8 bg-white rounded-2xl border border-slate-300 p-5 shadow-xs flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between pb-2 border-b border-slate-200">
+                <div>
+                  <span class="font-mono font-bold text-purple-800 text-[10px]">PRIORITY 12 • ISO/IEC 42001 AI COPILOT LAYER</span>
+                  <h2 class="text-base font-extrabold text-msnBlue-900">MSN AI Copilot Assistant (4 Languages: KM / EN / KO / ZH)</h2>
+                </div>
+                <span class="px-2.5 py-0.5 rounded bg-purple-100 text-purple-900 font-bold text-[10px]">ACTIVE</span>
+              </div>
+
+              <div id="aiChatHistory" class="space-y-2.5 max-h-96 overflow-y-auto p-3 rounded-xl bg-slate-50 border border-slate-200">
+                ${(state.aiMessages || []).map(m => `
+                  <div class="p-3 rounded-xl ${m.role==='user'?'bg-msnBlue-900 text-white ml-8':'bg-white border border-slate-300 text-slate-900 mr-8'}">
+                    <div class="text-[10px] font-mono font-bold mb-1 ${m.role==='user'?'text-amber-300':'text-purple-700'}">${m.role === 'user' ? 'YOU (VERIFIED MEMBER)' : 'MSN AI COPILOT'}</div>
+                    <div>${m.text}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <form onsubmit="sendAiCopilotPrompt(event)" class="flex gap-2">
+              <input id="aiPromptInput" type="text" required placeholder="សួរអំពី ផលិតផល អ្នកផ្គត់ផ្គង់ ទីផ្សារ ២៥ ខេត្ត ឬស្តង់ដារ..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white" />
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-msnBlue-900 hover:bg-msnBlue-800 text-white font-extrabold">ផ្ញើសំណួរ</button>
+            </form>
+          </div>
+
+          <div class="xl:col-span-4 bg-white rounded-2xl border border-slate-300 p-5 shadow-xs space-y-3">
+            <h3 class="text-sm font-extrabold text-msnBlue-900">AI Copilot Capabilities</h3>
+            <div class="grid grid-cols-1 gap-2">
+              ${capabilities.map(c => `
+                <button type="button" onclick="runQuickAiPrompt('${c}')" class="text-left p-2.5 rounded-xl bg-slate-50 hover:bg-purple-50 border border-slate-200 hover:border-purple-300 font-bold text-slate-800">
+                  ✦ ${c}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function sendAiCopilotPrompt(e) {
+      e.preventDefault();
+      const inp = document.getElementById('aiPromptInput');
+      const q = (inp && inp.value || '').trim();
+      if (!q) return;
+      runQuickAiPrompt(q);
+      inp.value = '';
+    }
+
+    function runQuickAiPrompt(promptText) {
+      state.aiMessages.push({ role: 'user', text: promptText });
+      const reply = `MSN AI Copilot (${promptText}): បច្ចុប្បន្ន MSN មានផលិតផល PIM ចំនួន ${state.products.length} មុខ (គាំទ្រ Multi-Variant, GS1 Barcode, KHR ៛ & USD $), អាជីវកម្មផ្ទៀងផ្ទាត់ ${state.businesses.length} អង្គភាព និងសន្ទស្សន៍ Trust Index 95.8/100 ។`;
+      state.aiMessages.push({ role: 'ai', text: reply });
+      renderView();
+    }
+
+    // =========================================================================
+    // 12. MODULE 9: CYBERSECURITY, DATA GOVERNANCE & ISO COMPLIANCE
+    // =========================================================================
+    function renderGovernanceCenter() {
+      const standards = [
+        { code: 'ISO 9001', name: 'Quality Management System', status: 'Compliant' },
+        { code: 'ISO 27001', name: 'Information Security Management', status: 'Compliant' },
+        { code: 'ISO 27701', name: 'Privacy Information Management', status: 'Compliant' },
+        { code: 'ISO 42001', name: 'Artificial Intelligence Management', status: 'Compliant' },
+        { code: 'GS1 Standards', name: 'GTIN / Barcode / Traceability', status: 'Verified' },
+        { code: 'OpenAPI 3.1', name: 'API Gateway, Auth, Rate Limit & Versioning', status: 'Active' },
+        { code: 'WCAG 2.1', name: 'Web Accessibility Standards', status: 'AA Ready' },
+        { code: 'SOC 2 Controls', name: 'Security, Availability & Confidentiality', status: 'Audited' }
+      ];
+
+      return `
+        <div class="space-y-6 text-xs">
+          <div class="bg-white rounded-2xl border border-slate-300 p-5 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="font-mono font-bold text-rose-800 text-[10px]">PRIORITY 10, 11 & 15 • CYBERSECURITY • DATA GOVERNANCE • INTERNATIONAL COMPLIANCE</span>
+                <h2 class="text-base font-extrabold text-msnBlue-900">មជ្ឈមណ្ឌលសន្តិសុខសាយប័រ អភិបាលកិច្ចទិន្នន័យ និងស្តង់ដារអន្តរជាតិ (8 Standards)</h2>
+              </div>
+              <span class="px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-900 font-bold text-[10px]">MFA • RISK MONITORING • AUDIT LOGS ACTIVE</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              ${standards.map(s => `
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-300 space-y-1">
+                  <div class="flex items-center justify-between font-mono font-bold">
+                    <span class="text-msnBlue-900">${s.code}</span>
+                    <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 text-[10px]">${s.status}</span>
+                  </div>
+                  <div class="font-bold text-slate-800">${s.name}</div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="space-y-2 pt-2">
+              <div class="font-extrabold text-msnBlue-900">Recent Audit, Security & Transaction Logs:</div>
+              <div class="divide-y divide-slate-200 border border-slate-200 rounded-xl bg-slate-50">
+                ${state.auditLogs.slice(0, 8).map(l => `
+                  <div class="p-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+                    <div><span class="text-amber-800 font-bold">[${l.time}]</span> <span class="px-1.5 py-0.5 rounded bg-msnBlue-900 text-white text-[10px]">${l.type}</span> <span class="font-sans text-slate-800">${l.detail}</span></div>
+                    <span class="text-slate-500">${l.actor}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 13. MODULE 10: MOBILE SUPER APP SUITE
+    // =========================================================================
+    function renderMobileSuperApp() {
+      const roles = {
+        member: { title: 'MSN Member Super App', features: ['Wallet & MSN Coins', 'Marketplace & Variants', 'Training & Certifications', 'Member Community'] },
+        business: { title: 'MSN Business Super App', features: ['PIM Product Management', 'Sales & Order Dashboard', 'Supplier Analytics', 'Shipment Tracking'] },
+        executive: { title: 'MSN Executive Super App', features: ['National KPI Command', '25-Province BI Reports', 'Risk & Security Alerts', 'Governance Approvals'] }
+      };
+      const cur = roles[state.superAppRole] || roles.member;
+
+      return `
+        <div class="space-y-6 text-xs">
+          <div class="bg-white rounded-2xl border border-slate-300 p-5 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="font-mono font-bold text-amber-800 text-[10px]">PRIORITY 14 • MOBILE SUPER APP ARCHITECTURE</span>
+                <h2 class="text-base font-extrabold text-msnBlue-900">កម្មវិធី Super App លើទូរសព្ទដៃ (Member App • Business App • Executive App)</h2>
+              </div>
+              <div class="flex gap-2 font-bold">
+                <button onclick="state.superAppRole='member';renderView()" class="px-3 py-1.5 rounded-xl ${state.superAppRole==='member'?'bg-msnBlue-900 text-white':'bg-slate-100'}">Member App</button>
+                <button onclick="state.superAppRole='business';renderView()" class="px-3 py-1.5 rounded-xl ${state.superAppRole==='business'?'bg-msnBlue-900 text-white':'bg-slate-100'}">Business App</button>
+                <button onclick="state.superAppRole='executive';renderView()" class="px-3 py-1.5 rounded-xl ${state.superAppRole==='executive'?'bg-msnBlue-900 text-white':'bg-slate-100'}">Executive App</button>
+              </div>
+            </div>
+
+            <div class="max-w-md mx-auto rounded-3xl border-4 border-msnBlue-900 bg-slate-950 text-white p-5 shadow-xl space-y-4">
+              <div class="flex items-center justify-between text-[10px] font-mono text-amber-400">
+                <span>MSN SUPER APP • ${state.tenant}</span>
+                <span>5G • BIOMETRIC READY</span>
+              </div>
+              <div class="text-base font-extrabold text-white">${cur.title}</div>
+              <div class="grid grid-cols-2 gap-2.5">
+                ${cur.features.map(f => `
+                  <div class="p-3 rounded-2xl bg-msnBlue-900 border border-slate-700 font-bold text-slate-100">${f}</div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 14. ROUTER & INITIALIZATION
+    // =========================================================================
+    function renderView() {
+      const container = document.getElementById('moduleContainer');
+      if (!container) return;
+      const map = {
+        dashboard: renderDashboard,
+        members: renderMembersAndTrust,
+        businesses: renderBusinessesAndSupplierPortal,
+        marketplace: renderMarketplaceAndPim,
+        wallet: renderWalletSystem,
+        erp: renderEnterpriseErp,
+        analytics: renderNationalAnalytics,
+        ai: renderAiCopilot,
+        governance: renderGovernanceCenter,
+        superapp: renderMobileSuperApp
+      };
+      const fn = map[state.activeModule] || renderDashboard;
+      container.innerHTML = fn();
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    window.onload = function () {
+      loadProductsFromLocalStorage();
+      function tick() {
+        const el = document.getElementById('liveClock');
+        if (el) el.textContent = new Date().toISOString().replace('T', ' ').substring(0, 19) + ' UTC';
+      }
+      tick();
+      setInterval(tick, 1000);
+      renderView();
+      checkIncomingSharedProductFromUrl();
+    };
+  </script>
+</body>
+</html>
