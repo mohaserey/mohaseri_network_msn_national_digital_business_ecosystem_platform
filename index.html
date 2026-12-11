@@ -70,20 +70,28 @@
 
       <!-- Redesigned Main Navigation Sidebar (Priority UI/UX Structure) -->
       <aside id="sidebar" class="fixed lg:sticky top-0 left-0 h-screen w-72 bg-msnBlue-900 text-slate-200 flex flex-col z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 border-r border-slate-800">
-        <div class="p-4 border-b border-slate-800 flex items-center justify-between">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 p-0.5 flex-shrink-0">
-              <img src="mohaserei.jpg" alt="Mohaserei System Network Logo" class="w-10 h-10 object-contain rounded-lg bg-msnBlue-950 p-1 flex-shrink-0" />
-              <div class="w-full h-full bg-msnBlue-950 rounded-[10px] flex items-center justify-center font-mono font-extrabold text-amber-400 text-xs">MSN</div>
+        <div class="p-4 border-b border-slate-800 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 p-0.5 flex-shrink-0">
+              <img
+                src="mohaserei.jpg"
+                alt="Mohaserei System Network Logo"
+                class="w-full h-full object-cover rounded-[10px] bg-msnBlue-950"
+                onload="this.nextElementSibling.classList.add('hidden')"
+                onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+              />
+              <div class="hidden w-full h-full bg-msnBlue-950 rounded-[10px] flex items-center justify-center font-mono font-extrabold text-amber-400 text-xs">
+                MSN
+              </div>
             </div>
-            <div>
-              <div class="text-white font-extrabold text-sm leading-tight">MOHASERI NETWORK</div>
-              <div class="text-amber-400 font-semibold text-xs">មហាសិរីណេតវើក • ECOSYSTEM</div>
+            <div class="min-w-0">
+              <div class="text-white font-extrabold text-sm leading-tight truncate">MOHASEREI NETWORK</div>
+              <div class="text-amber-400 font-semibold text-xs truncate">មហាសិរីណេតវើក • ECOSYSTEM</div>
             </div>
           </div>
           <button onclick="toggleSidebar()" class="lg:hidden text-slate-300 hover:text-white p-1">✕</button>
         </div>
-
+        
         <!-- Member Identity & Trust Summary -->
         <div class="px-4 py-3 bg-msnBlue-950 border-b border-slate-800 text-xs">
           <div class="flex items-center justify-between text-[10px] font-mono mb-1">
