@@ -191,13 +191,17 @@
               <span id="notifCountBadge" class="absolute -top-1 -right-1 bg-rose-600 text-white text-[9px] font-bold px-1.5 rounded-full">3</span>
             </button>
 
-            <select id="langSelect" onchange="changeLanguage(this.value)" class="bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 font-bold text-slate-900">
+            <select
+              id="langSelect"
+              onchange="if (this.value) window.open('https://translate.google.com/translate?sl=auto&tl=' + encodeURIComponent(this.value) + '&u=' + encodeURIComponent(window.location.href), '_blank', 'noopener,noreferrer')"
+              class="bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 font-bold text-slate-900"
+            >
               <option value="km">🇰🇭 ខ្មែរ (KM)</option>
               <option value="en">🇺🇸 English (EN)</option>
               <option value="ko">🇰🇷 한국어 (KO)</option>
               <option value="zh">🇨🇳 中文 (ZH)</option>
             </select>
-
+            
             <button onclick="switchModule('members')" class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-msnBlue-900 text-white font-bold">
               <span class="w-5 h-5 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center text-[10px] font-extrabold">SC</span>
               <span class="hidden md:inline">Profile</span>
@@ -246,79 +250,6 @@
             >
               <span class="w-5 h-5 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center text-[10px] font-extrabold">MSN</span>
               <span class="hidden md:inline">Market</span>
-            </button>
-
-            <!-- New button added right under MSN Market -->
-            <button
-              type="button"
-              onclick="window.open('https://mohaserey.github.io/moha_serei_system_update_economy/', '_blank', 'noopener,noreferrer')"
-              class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-msnBlue-900 text-white font-bold"
-            >
-              <span class="w-5 h-5 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center text-[10px] font-extrabold">MSN</span>
-              <span class="hidden md:inline">Economy</span>
-            </button>
-
-            <button
-              type="button"
-              onclick="window.open('https://mohaserey.github.io/moha_serei_system_update_member/', '_blank', 'noopener,noreferrer')"
-              class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-msnBlue-900 text-white font-bold"
-            >
-              <span class="w-5 h-5 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center text-[10px] font-extrabold">MSN</span>
-              <span class="hidden md:inline">Member</span>
-            </button>
-
-            <button
-              type="button"
-              onclick="window.open('https://mohaserey.github.io/mohaserei_network_core_member_system/', '_blank', 'noopener,noreferrer')"
-              class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-msnBlue-900 text-white font-bold"
-            >
-              <span class="w-5 h-5 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center text-[10px] font-extrabold">MSN</span>
-              <span class="hidden md:inline">Network Core Member</span>
-            </button>
-
-            <button
-              type="button"
-              onclick="window.open('https://mohaserey.github.io/mohaseri_network_official_4_language_portal_enterprise_digital_system/', '_blank', 'noopener,noreferrer')"
-              class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-msnBlue-900 text-white font-bold"
-            >
-              <span class="w-5 h-5 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center text-[10px] font-extrabold">MSN</span>
-              <span class="hidden md:inline">Enterprise Digital</span>
-            </button>
-
-            <button
-              type="button"
-              onclick="window.open('https://mohaserey.github.io/mohaserei_network_ecosystem/', '_blank', 'noopener,noreferrer')"
-              class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-msnBlue-900 text-white font-bold"
-            >
-              <span class="w-5 h-5 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center text-[10px] font-extrabold">MSN</span>
-              <span class="hidden md:inline">Ecosystem</span>
-            </button>
-
-            <button
-              type="button"
-              onclick="window.open('https://mohaserey.github.io/mohaserei_network_ecosystem_fund_model/', '_blank', 'noopener,noreferrer')"
-              class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-msnBlue-900 text-white font-bold"
-            >
-              <span class="w-5 h-5 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center text-[10px] font-extrabold">MSN</span>
-              <span class="hidden md:inline">Fund</span>
-            </button>
-
-            <button
-              type="button"
-              onclick="window.open('https://mohaserey.github.io/mohaserei_network_ecosystem_governance/', '_blank', 'noopener,noreferrer')"
-              class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-msnBlue-900 text-white font-bold"
-            >
-              <span class="w-5 h-5 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center text-[10px] font-extrabold">MSN</span>
-              <span class="hidden md:inline">Gorvernance</span>
-            </button>
-
-            <button
-              type="button"
-              onclick="window.open('https://mohaserey.github.io/mohaserei_network_ecosystem_projection/', '_blank', 'noopener,noreferrer')"
-              class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-msnBlue-900 text-white font-bold"
-            >
-              <span class="w-5 h-5 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center text-[10px] font-extrabold">MSN</span>
-              <span class="hidden md:inline">Projection</span>
             </button>
           </div>
         </header>
