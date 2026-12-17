@@ -2374,13 +2374,15 @@
       loadProductsFromLocalStorage();
       function tick() {
         const el = document.getElementById('liveClock');
-        if (el) el.textContent = new Date().toISOString().replace('T', ' ').substring(0, 19) + ' UTC';
+        if (el) {
+          const cambodiaTime = new Date(Date.now() + 7 * 60 * 60 * 1000);
+          el.textContent = cambodiaTime.toISOString().replace('T', ' ').substring(0, 19) + ' UTC+7';
+        }
       }
       tick();
       setInterval(tick, 1000);
-      renderView();
-      checkIncomingSharedProductFromUrl();
     };
+   
   </script>
   <script src="music.js"></script>
 </body>
