@@ -54,7 +54,7 @@
       </div>
       <div class="flex items-center gap-2 font-mono">
         <span class="text-amber-400 font-bold">REGION:</span>
-        <select id="tenantSelect" onchange="state.tenant=this.value;logAudit('TENANT_SWITCH',this.value);renderView()" class="bg-msnBlue-900 text-amber-300 border border-amber-500/40 rounded px-1.5 py-0.5 text-[11px] font-bold">
+        <select id="tenantSelect" onchange="state.tenant=this.value;logAudit('TENANT_SWITCH',this.value);renderView();const langMap={KH:'km',KR:'ko',CN:'zh-CN',ASEAN:'en',GLOBAL:'en'};const targetLang=langMap[this.value]||'en';const gtUrl='https://translate.google.com/translate?sl=auto&tl='+targetLang+'&u='+encodeURIComponent(window.location.href);window.open(gtUrl,'_blank','noopener,noreferrer');" class="bg-msnBlue-900 text-amber-300 border border-amber-500/40 rounded px-1.5 py-0.5 text-[11px] font-bold">
           <option value="KH">🇰🇭 Cambodia (National)</option>
           <option value="KR">🇰🇷 South Korea</option>
           <option value="CN">🇨🇳 China</option>
@@ -62,7 +62,7 @@
           <option value="GLOBAL">🌐 Global</option>
         </select>
         <span id="liveClock" class="hidden sm:inline text-slate-300"></span>
-      </div>
+      </div> 
     </div>
 
     <div class="flex-1 flex relative">
